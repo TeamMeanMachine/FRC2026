@@ -9,11 +9,11 @@ import com.ctre.phoenix6.signals.StaticFeedforwardSignValue
 import frc.team2471.frc2026.AimUtils.shooterEfficiency
 import frc.team2471.frc2026.AimUtils.toExitVelocity
 import org.littletonrobotics.junction.AutoLogOutput
-import org.team2471.frc.lib.commands.MechanismBase
-import org.team2471.frc.lib.commands.onCancel
+import org.team2471.frc.lib.commands.PeriodicMechanism
 import org.team2471.frc.lib.commands.parallel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.control.bButton
 import org.team2471.frc.lib.control.rightStickButton
@@ -63,7 +63,7 @@ import org.wpilib.units.measure.Angle
 import org.wpilib.units.measure.AngularVelocity
 import kotlin.math.cos
 
-object Shooter: MechanismBase("Shooter") {
+object Shooter: PeriodicMechanism {
     val table = Telemetry.getTable("Shooter")
 
     // feet, rot/s (of the wheel not the motor) (in an ideal condition. need to divide by SHOOTER_EFFICIENCY)
@@ -414,7 +414,7 @@ object Shooter: MechanismBase("Shooter") {
         LoopLogger.record("Shooter periodic")
     }
 
-    override fun defaultCommand() = command("Shooter Default",this) {
+    fun defaultCommand() = command("Shooter Default",this) {
         this.periodic {
             if ((doAutoShoot && !Drive.cameraDisconnected) && Drive.useAprilTags && AimUtils.isAimingAtGoal && !demoMode) {
                 if (FieldManager.inScoringZone && !FieldManager.inNoShootArea /*&& AimUtils.distanceToTarget < 13.0.feet*/ && FieldManager.shouldShoot) {
@@ -457,7 +457,7 @@ object Shooter: MechanismBase("Shooter") {
                 }
             }
         })
-    }.onCancel {
+    }.onExit {
         isShooting = false
         Spindexer.currentState = Spindexer.State.OFF
         hoodAngleSetpoint = hoodAngleSetpoint.coerceAtMost(HOOD_UNDER_TRENCH_MAX_ANGLE)
@@ -468,7 +468,7 @@ object Shooter: MechanismBase("Shooter") {
             shootLoop(ignoreRampUp)
             rampUpLoop()
         }
-    }.onCancel {
+    }.onExit {
         isShooting = false
         Spindexer.currentState = Spindexer.State.OFF
         hoodAngleSetpoint = HOOD_ZERO.degrees

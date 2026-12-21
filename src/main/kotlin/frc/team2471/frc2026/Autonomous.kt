@@ -4,11 +4,11 @@ import choreo.util.ChoreoAllianceFlipUtil
 import org.team2471.frc.lib.autonomous.Autonomi
 import org.team2471.frc.lib.autonomous.auto.AutoRoutine
 import org.team2471.frc.lib.autonomous.test.TestRoutine
-import org.team2471.frc.lib.commands.onCancel
 import org.team2471.frc.lib.commands.parallel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.periodicTimeout
 import org.team2471.frc.lib.commands.command
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.commands.priority
 import org.team2471.frc.lib.commands.unaryPlus
 import org.team2471.frc.lib.math.round
@@ -174,7 +174,7 @@ object Autonomous: Autonomi() {
                 }
             })
         })
-    }.onCancel {
+    }.onExit {
         Turret.lookForwardOverride = false
         Intake.deploy()
     }

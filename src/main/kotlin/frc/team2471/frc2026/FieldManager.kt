@@ -5,9 +5,9 @@ import kotlinx.coroutines.launch
 import org.littletonrobotics.junction.AutoLogOutput
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedNetworkChooser
-import org.team2471.frc.lib.commands.onCancel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.coroutines.periodicSuspend
 import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.isBlueAlliance
@@ -382,7 +382,7 @@ object FieldManager {
         this.periodic {
             autoHoodRetraction = false
         }
-    }.onCancel {
+    }.onExit {
         autoHoodRetraction = true
         println("re-enabled autoHoodRetraction")
     }

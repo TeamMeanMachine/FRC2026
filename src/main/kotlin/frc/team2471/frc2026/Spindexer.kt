@@ -6,7 +6,7 @@ import com.ctre.phoenix6.controls.VelocityTorqueCurrentFOC
 import com.ctre.phoenix6.hardware.TalonFX
 import com.ctre.phoenix6.signals.StaticFeedforwardSignValue
 import org.littletonrobotics.junction.AutoLogOutput
-import org.team2471.frc.lib.commands.MechanismBase
+import org.team2471.frc.lib.commands.PeriodicMechanism
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.hardware.ctre.addFollower
@@ -25,7 +25,7 @@ import org.wpilib.telemetry.Telemetry
 import org.wpilib.units.measure.AngularVelocity
 import org.wpilib.units.measure.Current
 
-object Spindexer: MechanismBase("Spindexer") {
+object Spindexer: PeriodicMechanism {
     val table = Telemetry.getTable("Spindexer")
 
     val spinMotor = TalonFX(Talons.SPIN_0, CANBusses.CAN_0)
@@ -158,7 +158,7 @@ object Spindexer: MechanismBase("Spindexer") {
         BatteryLogger.recordCurrent("Dye Rotor Sidetake", sidetakeMotor.supplyCurrent.value)
     }
 
-    override fun defaultCommand(): Command = command("Spindexer Default", this) {
+    fun defaultCommand(): Command = command("Spindexer Default", this) {
         LoopLogger.record("Spindexer default")
         when (currentState) {
             State.OFF -> {

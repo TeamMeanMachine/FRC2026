@@ -4,9 +4,9 @@ import com.ctre.phoenix6.swerve.utility.PhoenixPIDController
 import frc.team2471.frc2026.OI.driveLeftTriggerFullPress
 import org.littletonrobotics.junction.AutoLogOutput
 import org.littletonrobotics.junction.Logger
-import org.team2471.frc.lib.commands.onCancel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.control.CurrentLimits
 import org.team2471.frc.lib.control.rightBumperButton
 import org.team2471.frc.lib.logging.LoopLogger
@@ -199,11 +199,6 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         LoopLogger.record("Drive periodic")
     }
 
-
-    override fun defaultCommand(): Command = command("Drive Default", this) {
-        await(joystickPercentageDrive())
-    }
-
     /**
      * Sets all drive motor current limits to be the passed in [currentLimits].
      */
@@ -266,7 +261,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
                 driveVelocity(getChassisVelocitiesFromJoystick().apply { omega = 0.0 })
             }
         }
-    }.onCancel {
+    }.onExit {
         inSnakeMode = false
     }
 

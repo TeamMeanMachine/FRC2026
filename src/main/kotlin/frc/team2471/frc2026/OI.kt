@@ -1,12 +1,12 @@
 package frc.team2471.frc2026
 
-import org.team2471.frc.lib.commands.MechanismBase
+import org.team2471.frc.lib.commands.PeriodicMechanism
 import org.team2471.frc.lib.commands.command
-import org.team2471.frc.lib.commands.onCancel
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.commands.periodic
-import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.control.isConnected
 import org.team2471.frc.lib.environment.demoMode
+import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.applyDeadband
 import org.team2471.frc.lib.math.deadband
@@ -21,7 +21,7 @@ import org.wpilib.opmode.Teleop
 import org.wpilib.telemetry.Telemetry
 import org.wpilib.util.Alert
 
-object OI: MechanismBase("OI") {
+object OI: PeriodicMechanism {
     private val table = Telemetry.getTable("OI")
 
     val rotationMultiplierEntry = table.getTunable("Rotation Multiplier", 0.8, true)
@@ -98,6 +98,12 @@ object OI: MechanismBase("OI") {
 
         /** DEFAULT JOYSTICK BINDINGS. (Will be active by default in every OpMode unless overridden) */
 
+        OI.defaultCommand = idle()
+        Drive.defaultCommand = Drive.joystickPercentageDrive()
+        Intake.defaultCommand = Intake.defaultCommand()
+        Shooter.defaultCommand = Shooter.defaultCommand()
+        Spindexer.defaultCommand = Spindexer.defaultCommand()
+        Turret.defaultCommand = Turret.aimAtTarget()
 
         driverController.menu().onTrue(Drive.zeroGyroCommand()) // Zero Gyro
         driverController.view().onTrue(command("zero pose") { Drive.pose = Pose2d(Translation2d(3.0, 3.0), Drive.heading) }) // Reset Odometry Position
@@ -114,7 +120,7 @@ object OI: MechanismBase("OI") {
                 Intake.deploy()
                 Intake.intakeState = Intake.IntakeState.INTAKING
             }
-        }.onCancel {
+        }.onExit {
             Intake.intakeState = Intake.IntakeState.OFF
         })
 

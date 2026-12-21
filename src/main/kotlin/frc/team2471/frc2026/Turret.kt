@@ -12,7 +12,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.littletonrobotics.junction.AutoLogOutput
 import org.littletonrobotics.junction.Logger
-import org.team2471.frc.lib.commands.MechanismBase
+import org.team2471.frc.lib.commands.PeriodicMechanism
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.math.toPose2d
@@ -64,7 +64,7 @@ import kotlin.math.IEEErem
 import kotlin.math.absoluteValue
 import kotlin.math.hypot
 
-object Turret: MechanismBase("Turret") {
+object Turret: PeriodicMechanism {
     private val table = Telemetry.getTable("Turret")
     val encoder1OffsetEntry = table.getTunable("Encoder 1 Offset", ENCODER_1_DEFAULT_OFFSET, true)
     val encoder2OffsetEntry = table.getTunable("Encoder 2 Offset", ENCODER_2_DEFAULT_OFFSET, true)
@@ -404,10 +404,6 @@ object Turret: MechanismBase("Turret") {
         BatteryLogger.recordCurrent("Turret", turretMotor.supplyCurrent.value * 2.0)
 
         LoopLogger.record("Turret periodic")
-    }
-
-    override fun defaultCommand() = command("Turret Default", this) {
-        await(aimAtTarget())
     }
 
     fun aimAtTarget() = command("AimAtTarget", this) {

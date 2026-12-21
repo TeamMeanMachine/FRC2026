@@ -11,11 +11,11 @@ import frc.team2471.frc2026.Robot.isCompBot
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.littletonrobotics.junction.AutoLogOutput
-import org.team2471.frc.lib.commands.MechanismBase
-import org.team2471.frc.lib.commands.onCancel
+import org.team2471.frc.lib.commands.PeriodicMechanism
 import org.team2471.frc.lib.commands.parallel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
+import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.control.CurrentLimits
 import org.team2471.frc.lib.coroutines.periodicSuspend
 import org.team2471.frc.lib.logging.LoopLogger
@@ -40,7 +40,7 @@ import org.wpilib.system.Timer
 import org.wpilib.telemetry.Telemetry
 import kotlin.math.absoluteValue
 
-object Intake: MechanismBase("Intake") {
+object Intake: PeriodicMechanism {
     private val table = Telemetry.getTable("Intake")
 
     private val deployPoseEntry = table.getTunable("deployPose", 29.0, true)
@@ -212,7 +212,7 @@ object Intake: MechanismBase("Intake") {
         LoopLogger.record("Intake periodic")
     }
 
-    override fun defaultCommand() = command("Intake Default",this) {
+    fun defaultCommand() = command("Intake Default",this) {
         this.periodic {
             LoopLogger.record("Intake default")
             when (intakeState) {
@@ -297,7 +297,7 @@ object Intake: MechanismBase("Intake") {
             }
         }
         stow()
-    }.onCancel {
+    }.onExit {
         stow()
     }
 

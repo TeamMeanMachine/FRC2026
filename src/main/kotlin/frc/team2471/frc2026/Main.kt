@@ -65,8 +65,7 @@ object Robot : LoggedOpModeRobot(0.01) { //TODO: AKIT Beta. EnablePeriodic
     val fieldManager = FieldManager
     val aimUtils = AimUtils
 
-    @Suppress("RemoveExplicitTypeArguments")
-    val allMechanisms = arrayOf<PeriodicMechanism>(drive, intake, shooter, turret, spindexer, oi)
+    val allMechanisms: Array<PeriodicMechanism> = arrayOf(drive, intake, shooter, turret, spindexer, oi)
 
     var beforeFirstEnable = true
         private set
