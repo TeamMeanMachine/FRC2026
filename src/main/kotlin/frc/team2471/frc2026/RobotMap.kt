@@ -5,7 +5,7 @@ package frc.team2471.frc2026
 import com.ctre.phoenix6.CANBus
 import org.wpilib.hardware.bus.CANPort
 
-object AnalogSensors {
+object AnalogSensors { // TODO: Somehow reformat for ease of ID + CANBus
 }
 
 object DigitalSensors {
