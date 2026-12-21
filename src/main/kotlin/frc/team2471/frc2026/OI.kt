@@ -86,8 +86,8 @@ object OI: MechanismBase("OI") {
     val operatorRightY: Double
         get() = operatorController.rightY.deadband(deadbandOperator)
 
-    private val driverNotConnectedAlert: Alert = Alert("driverNotConnectedAlert", "DRIVER JOYSTICK DISCONNECTED", Alert.Level.HIGH)
-    private val operatorNotConnectedAlert: Alert = Alert("operatorNotConnectedAlert", "OPERATOR JOYSTICK DISCONNECTED", Alert.Level.HIGH)
+    private val driverNotConnectedAlert: Alert = Alert("DRIVER JOYSTICK DISCONNECTED", Alert.Level.HIGH)
+    private val operatorNotConnectedAlert: Alert = Alert("OPERATOR JOYSTICK DISCONNECTED", Alert.Level.HIGH)
     private val driverDebouncer = Debouncer(0.05)
     private val operatorDebouncer = Debouncer(0.05)
 

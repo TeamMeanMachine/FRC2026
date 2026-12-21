@@ -33,7 +33,7 @@ import java.net.NetworkInterface
  * the package after creating this project, you must also update the build.gradle file in the
  * project.
  */
-object Robot : LoggedOpModeRobot(0.01) {
+object Robot : LoggedOpModeRobot(0.01) { //TODO: AKIT Beta. EnablePeriodic
     val scheduler = Scheduler.getDefault()
     val isCompBot = getCompBotBoolean()
 
