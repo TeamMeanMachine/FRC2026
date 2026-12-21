@@ -65,7 +65,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
     val useAprilTagsTunable = table.getTunable("useAprilTags", true, true)
     val increaseDriveCurrentTunable = table.getTunable("increaseDriveCurrent", false)
-    val slowDownModeEntry = table.getTunable("Slow Down Mode", false)
+    val slowDownModeTunable = table.getTunable("Slow Down Mode", false)
 
     val increaseDriveCurrent get() = increaseDriveCurrentTunable.get()
     var prevIncreaseDriveCurrent = increaseDriveCurrent
@@ -174,6 +174,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         // Update Vision
         cameras.forEach {
             it.updateInputs()
+            Logger.recordOutput("Drive/Cameras/${it.cameraName} isConnected", it.isConnected)
         }
         LoopLogger.record("Drive camera updateInputs")
 
@@ -188,14 +189,6 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
         headingHistory.put(Timer.getMonotonicTimestamp(), heading.degrees)
         LoopLogger.record("Recorded HeadingHistory")
-
-        if (cameras.isNotEmpty()) {
-            cameras.forEach {
-                table.log("Cameras/${it.cameraName} isConnected", it.isConnected)
-                Logger.recordOutput("Drive/Cameras/${it.cameraName} isConnected", it.isConnected)
-            }
-        }
-        LoopLogger.record("Cameras isConnected publish")
 
         // Log all the poses for debugging
         Logger.recordOutput("Swerve/Odometry", localizer.odometryPose)
@@ -239,7 +232,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
                     0.3
                 } else if (inSnakeMode) {
                     0.8
-                } else if (slowDownModeEntry.get()) {
+                } else if (slowDownModeTunable.get()) {
                     0.8
                 } else {
                     1.0
