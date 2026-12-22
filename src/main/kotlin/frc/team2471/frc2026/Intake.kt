@@ -32,6 +32,7 @@ import org.team2471.frc.lib.energy.BatteryLogger
 import org.team2471.frc.lib.hardware.ctre.modifyConfigurationAsync
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.hardware.ctre.brakeMode
+import org.team2471.frc.lib.hardware.loggedMotors.LoggedTalonFX
 import org.team2471.frc.lib.units.amps
 import org.team2471.frc.lib.units.seconds
 import org.wpilib.command3.Command
@@ -70,10 +71,10 @@ object Intake: PeriodicMechanism {
 
     const val HOME_VELOCITY_THRESHOLD = 0.25
 
-    val rollerMotor = TalonFX(Talons.INTAKE_ROLLER_0, if (isCompBot) CANBusses.INTAKE_CAN else CANBusses.CAN_0)
-    val rollerMotorFollower = TalonFX(Talons.INTAKE_ROLLER_1, if (isCompBot) CANBusses.INTAKE_CAN else CANBusses.CAN_0)
-    val deployMotor0 = TalonFX(Talons.INTAKE_DEPLOY_0, CANBusses.CAN_0)
-    val deployMotor1 = TalonFX(Talons.INTAKE_DEPLOY_1, CANBusses.CAN_0)
+    val rollerMotor = LoggedTalonFX(Talons.INTAKE_ROLLER_0.id, Talons.INTAKE_ROLLER_0.bus)
+    val rollerMotorFollower = LoggedTalonFX(Talons.INTAKE_ROLLER_1.id, Talons.INTAKE_ROLLER_1.bus)
+    val deployMotor0 = LoggedTalonFX(Talons.INTAKE_DEPLOY_0.id, Talons.INTAKE_DEPLOY_0.bus)
+    val deployMotor1 = LoggedTalonFX(Talons.INTAKE_DEPLOY_1.id, Talons.INTAKE_DEPLOY_1.bus)
     val stopSensor0 = DigitalInput(DigitalSensors.INTAKE_STOP_SENSOR_0)
     val stopSensor1 = DigitalInput(DigitalSensors.INTAKE_STOP_SENSOR_1)
 

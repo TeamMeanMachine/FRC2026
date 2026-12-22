@@ -17,6 +17,7 @@ import org.team2471.frc.lib.hardware.ctre.inverted
 import org.team2471.frc.lib.hardware.ctre.p
 import org.team2471.frc.lib.hardware.ctre.s
 import org.team2471.frc.lib.energy.BatteryLogger
+import org.team2471.frc.lib.hardware.loggedMotors.LoggedTalonFX
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.deadband
 import org.team2471.frc.lib.math.linearMap
@@ -28,10 +29,10 @@ import org.wpilib.units.measure.Current
 object Spindexer: PeriodicMechanism {
     val table = Telemetry.getTable("Spindexer")
 
-    val spinMotor = TalonFX(Talons.SPIN_0, CANBusses.CAN_0)
-    val spinMotorFollower = TalonFX(Talons.SPIN_1, CANBusses.CAN_0)
-    val sidetakeMotor = TalonFX(Talons.SIDETAKE, CANBusses.CAN_0)
-    val uptakeMotor = TalonFX(Talons.UPTAKE, CANBusses.CAN_0)
+    val spinMotor = LoggedTalonFX(Talons.SPIN_0.id, Talons.SPIN_0.bus)
+    val spinMotorFollower = LoggedTalonFX(Talons.SPIN_1.id, Talons.SPIN_1.bus)
+    val sidetakeMotor = LoggedTalonFX(Talons.SIDETAKE.id, Talons.SIDETAKE.bus)
+    val uptakeMotor = LoggedTalonFX(Talons.UPTAKE.id, Talons.UPTAKE.bus)
 
     @get:AutoLogOutput(key = "Spindexer/Current State")
     var currentState = State.OFF

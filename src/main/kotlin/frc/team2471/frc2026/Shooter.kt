@@ -187,10 +187,10 @@ object Shooter: PeriodicMechanism {
     val doAutoRamp: Boolean get() = doAutoRampEntry.get() && !(demoMode)
 
 
-    val shooterMotor = LoggedTalonFX(Talons.SHOOTER_0, CANBusses.TURRET_CAN)
-    val shooterMotorFollower = LoggedTalonFX(Talons.SHOOTER_1, CANBusses.TURRET_CAN)
-    val hoodMotor = LoggedTalonFX(Talons.SHOOTER_HOOD, CANBusses.TURRET_CAN)
-    val hoodEncoder = CANcoder(CANCoders.HOOD, CANBusses.TURRET_CAN)
+    val shooterMotor = LoggedTalonFX(Talons.SHOOTER_0.id, Talons.SHOOTER_0.bus)
+    val shooterMotorFollower = LoggedTalonFX(Talons.SHOOTER_1.id, Talons.SHOOTER_1.bus)
+    val hoodMotor = LoggedTalonFX(Talons.SHOOTER_HOOD.id, Talons.SHOOTER_HOOD.bus)
+    val hoodEncoder = CANcoder(CANCoders.HOOD.id, CANCoders.HOOD.bus)
 
     val WHEEL_DIAMETER = 4.0.inches
 

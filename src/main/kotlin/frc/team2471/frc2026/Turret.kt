@@ -71,10 +71,10 @@ object Turret: PeriodicMechanism {
     val disableTurretEntry = table.getTunable("Disable Turret", false, true)
     val turretFeedforwardFactorEntry = table.getTunable("Feedforward Factor", 3.0, true)
 
-    val turretMotor = LoggedTalonFX(Talons.TURRET_0, CANBusses.TURRET_CAN)
-    val turretEncoder1 = CANcoder(CANCoders.TURRET_0, CANBusses.TURRET_CAN)
-    val turretEncoder2 = CANcoder(CANCoders.TURRET_1, CANBusses.TURRET_CAN)
-    val turretPigeon = Pigeon2(CANSensors.TURRET_PIGEON, CANBusses.TURRET_CAN)
+    val turretMotor = LoggedTalonFX(Talons.TURRET_0.id, Talons.TURRET_0.bus)
+    val turretEncoder1 = CANcoder(CANCoders.TURRET_0.id, Bus.TURRET_CAN)
+    val turretEncoder2 = CANcoder(CANCoders.TURRET_1.id, Bus.TURRET_CAN)
+    val turretPigeon = Pigeon2(CANSensors.TURRET_PIGEON.id, Bus.TURRET_CAN)
 
     val TURRET_TOP_LIMIT = 200.0.degrees
     val TURRET_BOTTOM_LIMIT = -200.0.degrees
