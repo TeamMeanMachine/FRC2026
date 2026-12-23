@@ -23,6 +23,7 @@ import org.team2471.frc.lib.math.deadband
 import org.team2471.frc.lib.math.linearMap
 import org.wpilib.command3.Command
 import org.wpilib.telemetry.Telemetry
+import org.wpilib.math.system.DCMotor
 import org.wpilib.units.measure.AngularVelocity
 import org.wpilib.units.measure.Current
 
@@ -139,7 +140,6 @@ object Spindexer: PeriodicMechanism {
             currentLimits(28.0, 40.0, 0.2)
             coastMode()
             inverted(true)
-
             p(7.0)
             s(2.0, StaticFeedforwardSignValue.UseVelocitySign)
         }
@@ -147,10 +147,13 @@ object Spindexer: PeriodicMechanism {
         sidetakeMotor.applyConfiguration {
             currentLimits(30.0, 30.0, 1.0)
             coastMode()
-
             p(7.0)
             s(2.0, StaticFeedforwardSignValue.UseVelocitySign)
         }
+
+        spinMotor.configSim(DCMotor.getKrakenX60Foc(2), 0.0053)
+        sidetakeMotor.configSim(DCMotor.getKrakenX44Foc(1), 0.0009)
+        uptakeMotor.configSim(DCMotor.getKrakenX44Foc(1), 0.0011)
     }
 
     override fun periodic() {

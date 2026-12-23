@@ -30,6 +30,7 @@ import org.team2471.frc.lib.coroutines.periodicSuspend
 import org.team2471.frc.lib.energy.BatteryLogger
 import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.isReal
+import org.team2471.frc.lib.environment.isSim
 import org.team2471.frc.lib.environment.isRedAlliance
 import org.team2471.frc.lib.hardware.ctre.PhoenixUtil
 import org.team2471.frc.lib.hardware.ctre.addFollower
@@ -43,6 +44,7 @@ import org.team2471.frc.lib.hardware.ctre.inverted
 import org.team2471.frc.lib.hardware.ctre.motionMagic
 import org.team2471.frc.lib.hardware.ctre.p
 import org.team2471.frc.lib.hardware.ctre.s
+import org.team2471.frc.lib.hardware.ctre.sensorToMechanismRatio
 import org.team2471.frc.lib.hardware.loggedMotors.LoggedTalonFX
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.angleTo
@@ -50,6 +52,7 @@ import org.team2471.frc.lib.math.round
 import org.team2471.frc.lib.units.asFeet
 import org.team2471.frc.lib.units.asInches
 import org.team2471.frc.lib.units.asMeters
+import org.team2471.frc.lib.units.asRadians
 import org.team2471.frc.lib.units.rotations
 import org.team2471.frc.lib.units.rotationsPerSecond
 import org.team2471.frc.lib.units.sin
@@ -301,29 +304,30 @@ object Turret: PeriodicMechanism {
             MountPose.MountPoseRoll = 0.0
         }
 
-        turretMotor.configSim(DCMotor.getKrakenX60(1), 0.01)
-
         turretMotor.applyConfiguration {
             currentLimits(7.0, 7.0, 1.0)
             inverted(false)
             brakeMode()
-            if (isReal) {
+            if (isSim) {
                 s(0.1, StaticFeedforwardSignValue.UseClosedLoopSign)
                 p(55.0)
                 d(0.0)
             } else {
-                s(0.13, StaticFeedforwardSignValue.UseClosedLoopSign)
-                p(500.0)
-                d(25.0)
+                s(0.1, StaticFeedforwardSignValue.UseClosedLoopSign)
+                p(55.0)
+                d(0.0)
             }
 
             motionMagic(2.2, 12.0)
             if (useTurretGyro) {
                 alternateFeedbackSensor(turretPigeon.deviceID, FeedbackSensorSourceValue.RemotePigeon2Yaw, motorGearRatio)
+            } else if (isSim) {
+                sensorToMechanismRatio(1.0 / motorGearRatio)
             }
 
             ClosedLoopGeneral.ContinuousWrap = false
         }
+        turretMotor.configSim(DCMotor.getKrakenX60(2), 14.0, TURRET_BOTTOM_LIMIT.asRadians, TURRET_TOP_LIMIT.asRadians)
         turretMotor.addFollower(Talons.TURRET_1)
 
         setTurretOffset(Drive.heading.measure)

@@ -33,12 +33,14 @@ import org.team2471.frc.lib.hardware.ctre.modifyConfigurationAsync
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.hardware.ctre.brakeMode
 import org.team2471.frc.lib.hardware.loggedMotors.LoggedTalonFX
+import org.team2471.frc.lib.environment.isSim
 import org.team2471.frc.lib.units.amps
 import org.team2471.frc.lib.units.seconds
 import org.wpilib.command3.Command
-import org.wpilib.hardware.discrete.DigitalInput
 import org.wpilib.system.Timer
+import org.wpilib.math.system.DCMotor
 import org.wpilib.telemetry.Telemetry
+import kotlin.math.PI
 import kotlin.math.absoluteValue
 
 object Intake: PeriodicMechanism {
@@ -75,18 +77,12 @@ object Intake: PeriodicMechanism {
     val rollerMotorFollower = LoggedTalonFX(Talons.INTAKE_ROLLER_1.id, Talons.INTAKE_ROLLER_1.bus)
     val deployMotor0 = LoggedTalonFX(Talons.INTAKE_DEPLOY_0.id, Talons.INTAKE_DEPLOY_0.bus)
     val deployMotor1 = LoggedTalonFX(Talons.INTAKE_DEPLOY_1.id, Talons.INTAKE_DEPLOY_1.bus)
-    val stopSensor0 = DigitalInput(DigitalSensors.INTAKE_STOP_SENSOR_0)
-    val stopSensor1 = DigitalInput(DigitalSensors.INTAKE_STOP_SENSOR_1)
+
+    private val simulatedDeployMaxPosition = 29.5
 
     @get:AutoLogOutput(key = "Intake/Intake state")
     var intakeState: IntakeState = IntakeState.OFF
     var prevIntakeState = intakeState
-
-    @get:AutoLogOutput(key = "Intake/Hit Hard Stop 0")
-    val hitHardStop0 get() = !stopSensor0.get()
-
-    @get:AutoLogOutput(key = "Intake/Hit Hard Stop 1")
-    val hitHardStop1 get() = !stopSensor1.get()
 
     @get:AutoLogOutput(key = "Intake/Roller Motor Temp")
     val rollerTemp get() = rollerMotor.deviceTemp.valueAsDouble
@@ -159,7 +155,7 @@ object Intake: PeriodicMechanism {
         get() = deployMotor1Position - deploySetpoint//deployMotor.closedLoopError.valueAsDouble
 
 
-    var finishedHoming: Boolean = false
+    var finishedHoming: Boolean = isSim
     var isDeployed: Boolean = false
     var disableSpringProtection = false
 
@@ -198,6 +194,10 @@ object Intake: PeriodicMechanism {
             coastMode()
         }
         rollerMotor.addFollower(rollerMotorFollower)
+
+        rollerMotor.configSim(DCMotor.getKrakenX60Foc(2), 0.0004)
+        deployMotor0.configSim(DCMotor.getKrakenX44Foc(1), 0.0002, 0.0, simulatedDeployMaxPosition * 2.0 * PI)
+        deployMotor1.configSim(DCMotor.getKrakenX44Foc(1), 0.0002, 0.0, simulatedDeployMaxPosition * 2.0 * PI)
 
         GlobalScope.launch {
             periodicSuspend {

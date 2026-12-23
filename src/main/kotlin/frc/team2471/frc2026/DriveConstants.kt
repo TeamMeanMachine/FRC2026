@@ -46,6 +46,9 @@ object DriveConstants {
     private val driveGearRatio = 7.125
     private val steerGearRatio = 18.75
     private val wheelRadiusInches = 2.0 * (89.5 / 96.0) * (97.0 / 96.0)
+    val robotWeight = 150.0.pounds
+    //                          0.025 is a fudge
+    private val simulatedDriveInertia = 0.025 + robotWeight.asKilograms / 4.0 * wheelRadiusInches.inches.asMeters * wheelRadiusInches.inches.asMeters
 
     // The steer motor uses any SwerveModule.SteerRequestType control request with the
     // output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput
@@ -87,7 +90,6 @@ object DriveConstants {
     // Theoretical free speed at 12 V applied output;
     // This needs to be tuned to your individual robot
     val kSpeedAt12Volts: LinearVelocity = (driveMotor.freeSpeed / driveGearRatio * wheelRadiusInches.inches.asFeet).feetPerSecond * 0.9  //3.91.metersPerSecond (12.8 fps) -2025
-    val robotWeight = 150.0.pounds
     // Max linear acceleration (m/s²) = force per amp * (60 amp stator current limit - free current) * gear ratio * 85% drivetrain efficiency / wheel radius / robot mass
     val kMaxAcceleration: LinearAcceleration = (driveMotor.Kt * (60.0 - driveMotor.freeCurrent) * driveGearRatio * 0.85 / wheelRadiusInches.inches.asMeters / robotWeight.asKilograms).metersPerSecondSquared
 
@@ -175,7 +177,7 @@ object DriveConstants {
             FeedbackSource = if (isReal) SwerveModuleConstants.SteerFeedbackType.SyncCANcoder else SwerveModuleConstants.SteerFeedbackType.FusedCANcoder
 
             /** Moment of Inertia. Only used in simulation */
-            DriveInertia = 0.025
+            DriveInertia = simulatedDriveInertia
             SteerInertia = 0.01
 
             /** Simulated voltage required to overcome friction. Only used in simulation */

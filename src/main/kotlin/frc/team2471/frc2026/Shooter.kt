@@ -42,6 +42,7 @@ import org.team2471.frc.lib.units.absoluteValue
 import org.team2471.frc.lib.units.asFeet
 import org.team2471.frc.lib.units.asMetersPerSecond
 import org.team2471.frc.lib.units.asRadiansPerSecond
+import org.team2471.frc.lib.units.asRadians
 import org.team2471.frc.lib.units.asRotation2d
 import org.team2471.frc.lib.units.cos
 import org.team2471.frc.lib.units.degrees
@@ -309,8 +310,6 @@ object Shooter: PeriodicMechanism {
 
     init {
         println("Shooter initialization")
-        shooterMotor.configSim(DCMotor.getKrakenX60(2), 0.1)
-        hoodMotor.configSim(DCMotor.getKrakenX60(1), 0.005)
 
         shooterMotor.applyConfiguration {
             currentLimits(20.0, 30.0, 0.3)
@@ -320,18 +319,18 @@ object Shooter: PeriodicMechanism {
 
             inverted(InvertedValue.CounterClockwise_Positive)
 
-            if (isReal) {
+            if (isSim) {
                 s(0.2, StaticFeedforwardSignValue.UseVelocitySign)
                 v(0.081312)
                 a(0.034335)
                 p(0.4)
                 i(0.05)
-
-//                    p(0.4)
-//                    i(0.4)
             } else {
-                p(4000.0)
-                i(0.0)
+                s(0.2, StaticFeedforwardSignValue.UseVelocitySign)
+                v(0.081312)
+                a(0.034335)
+                p(0.4)
+                i(0.05)
             }
 
             MotionMagic.MotionMagicAcceleration = 120.0
@@ -345,18 +344,18 @@ object Shooter: PeriodicMechanism {
 
             inverted(InvertedValue.Clockwise_Positive)
 
-            if (isReal) {
+            if (isSim) {
                 s(0.2, StaticFeedforwardSignValue.UseVelocitySign)
                 v(0.081312)
                 a(0.034335)
                 p(0.4)
                 i(0.05)
-
-//                    p(0.4)
-//                    i(0.4)
             } else {
-                p(4000.0)
-                i(0.0)
+                s(0.2, StaticFeedforwardSignValue.UseVelocitySign)
+                v(0.081312)
+                a(0.034335)
+                p(0.4)
+                i(0.05)
             }
 
             MotionMagic.MotionMagicAcceleration = 120.0
@@ -373,18 +372,22 @@ object Shooter: PeriodicMechanism {
             inverted(true)
             brakeMode()
 
-            if (isReal) {
+            if (isSim) {
                 s(0.2, StaticFeedforwardSignValue.UseClosedLoopSign)
                 p(200.0)
                 d(0.0)
             } else {
-                s(0.05, StaticFeedforwardSignValue.UseClosedLoopSign)
-                p(60.0)
-                d(4.0)
+                s(0.2, StaticFeedforwardSignValue.UseClosedLoopSign)
+                p(200.0)
+                d(0.0)
             }
 
             remoteCANCoder(hoodEncoder.deviceID, 85.5)
         }
+
+        shooterMotor.configSim(DCMotor.getKrakenX60Foc(1), 0.0025)
+        shooterMotorFollower.configSim(DCMotor.getKrakenX60Foc(1), 0.0025)
+        hoodMotor.configSim(DCMotor.getKrakenX44Foc(1), 0.005, HOOD_ZERO.degrees.asRadians, 45.0.degrees.asRadians)
     }
 
     override fun periodic() {

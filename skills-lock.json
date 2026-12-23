@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "analyze-wpilog": {
+      "commit": "8c0f528b9120c219993916bf6402c95d9e1411b2",
+      "computedHash": "18df783b759ed5fee2a5dd2334cc4bdd9fb407072b48b58c1419937ef4e46d7f",
+      "skillPath": "packages/wpilog-parser/skills/analyze-wpilog/SKILL.md",
+      "source": "jonahsnider/wpilog-parser",
+      "sourceType": "github"
+    },
+    "wpilib-simulator": {
+      "commit": "c77cf9d037d1b0df2b80841c62233fb1581ebff1",
+      "computedHash": "b875b4238c74551fc8dbde827acf0d1f943e60e0c08d8d8674c16a6a383aa6e1",
+      "skillPath": "skills/wpilib-simulator/SKILL.md",
+      "source": "jonahsnider/wpilib-simulator",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
