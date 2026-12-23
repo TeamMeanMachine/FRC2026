@@ -8,7 +8,7 @@ plugins {
     id "java"
     id "idea"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
     id 'org.jetbrains.kotlin.jvm' version '2.4.21'
     id "org.jetbrains.kotlin.kapt" version "2.4.21"
     id "dev.detekt" version "2.0.0-alpha.3"
@@ -49,7 +49,7 @@ def ROBOT_MAIN_CLASS = "frc.team2471.frc2026.Main"
 deploy {
     //noinspection GroovyAssignabilityCheck
     targets {
-        systemcore(getTargetTypeClass('Systemcore')) {
+        systemcore(getTargetTypeClass('SystemCore')) {
             // Team number is loaded either from the .wpilib/wpilib_preferences.json
             // or from command line. If not found an exception will be thrown.
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
@@ -125,6 +125,7 @@ test {
 // Simulation configuration (e.g. environment variables).
 wpi.sim.addGui().defaultEnabled = true
 wpi.sim.addDriverstation()
+wpi.sim.addWebsocketsServer().defaultEnabled = true
 
 application.mainClass = ROBOT_MAIN_CLASS
 
