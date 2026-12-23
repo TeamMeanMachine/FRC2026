@@ -83,3 +83,5 @@ logs
 /src/main/java/frc/robot/BuildConstants.java
 /.kotlin/
 /.claude/
+/package.json
+/package-lock.json

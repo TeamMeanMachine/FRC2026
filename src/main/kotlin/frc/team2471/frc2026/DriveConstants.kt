@@ -2,6 +2,7 @@ package frc.team2471.frc2026
 
 import com.ctre.phoenix6.CANBus
 import com.ctre.phoenix6.configs.CANcoderConfiguration
+import com.ctre.phoenix6.configs.Pigeon2Configuration
 import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
 import com.ctre.phoenix6.hardware.CANcoder
@@ -93,10 +94,11 @@ object DriveConstants {
     // Max linear acceleration (m/s²) = force per amp * (60 amp stator current limit - free current) * gear ratio * 85% drivetrain efficiency / wheel radius / robot mass
     val kMaxAcceleration: LinearAcceleration = (driveMotor.Kt * (60.0 - driveMotor.freeCurrent) * driveGearRatio * 0.85 / wheelRadiusInches.inches.asMeters / robotWeight.asKilograms).metersPerSecondSquared
 
-    val drivetrainConstants: SwerveDrivetrainConstants = SwerveDrivetrainConstants().apply {
+    val drivetrainConstants: SwerveDrivetrainConstants<Pigeon2Configuration> = SwerveDrivetrainConstants<Pigeon2Configuration>().apply {
         Network = driveCANBus
-        Pigeon2Id = CANSensors.PIGEON
-        Pigeon2Configs = null //Leave this null to skip applying Pigeon 2 configs
+        PigeonType = SwerveDrivetrainConstants.PigeonArrangement.Pigeon2
+        PigeonId = CANSensors.PIGEON
+        PigeonConfigs = null // Leave this null to skip applying Pigeon 2 configs
     }
 
     val driveMaxCurrentLimits = CurrentLimits(40.0, 50.0, 0.5)
@@ -165,8 +167,8 @@ object DriveConstants {
              * Type of motor controller
              * The type of motor used for the drive/steer motor
             */
-            DriveMotorType = SwerveModuleConstants.DriveMotorArrangement.TalonFX_Integrated
-            SteerMotorType = SwerveModuleConstants.SteerMotorArrangement.TalonFX_Integrated
+            DriveMotorType = SwerveModuleConstants.DriveMotorArrangement.TalonFX_Integrated_KrakenX60
+            SteerMotorType = SwerveModuleConstants.SteerMotorArrangement.TalonFX_Integrated_KrakenX44
 
             /**
              * How to use the CANCoder. (Remote, Fused, or Synced)

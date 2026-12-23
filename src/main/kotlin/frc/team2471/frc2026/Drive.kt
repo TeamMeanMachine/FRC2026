@@ -306,7 +306,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
             .map { (moduleTranslationNorms.average() - it).absoluteValue }
             .average()
 
-        val accelerationDiff = (acceleration - Translation2d(pigeon2.accelerationX.value.asMetersPerSecondSquared, pigeon2.accelerationY.value.asMetersPerSecondSquared)).norm
+        val accelerationDiff = (acceleration - Translation2d(pigeon.accelerationX.value.asMetersPerSecondSquared, pigeon.accelerationY.value.asMetersPerSecondSquared)).norm
         Logger.recordOutput("Swerve/DriveGyroAccelerationDifference", accelerationDiff)
 
         val minMaxRatio = moduleTranslationNorms.last() / (moduleTranslationNorms.first() + 0.001) // add fudge to prevent division by 0

@@ -320,7 +320,7 @@ object Turret: PeriodicMechanism {
 
             motionMagic(2.2, 12.0)
             if (useTurretGyro) {
-                alternateFeedbackSensor(turretPigeon.deviceID, FeedbackSensorSourceValue.RemotePigeon2Yaw, motorGearRatio)
+                alternateFeedbackSensor(turretPigeon.deviceID, FeedbackSensorSourceValue.RemotePigeonYaw, motorGearRatio)
             } else if (isSim) {
                 sensorToMechanismRatio(1.0 / motorGearRatio)
             }
