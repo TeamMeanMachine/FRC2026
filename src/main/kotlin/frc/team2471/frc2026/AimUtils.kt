@@ -5,6 +5,7 @@ import frc.team2471.frc2026.Shooter.hubSpeedCurve
 import org.littletonrobotics.junction.AutoLogOutput
 import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.isRedAlliance
+import org.team2471.frc.lib.environment.LOOP_PERIOD
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.round
 import org.team2471.frc.lib.units.asDegrees
@@ -200,8 +201,8 @@ object AimUtils {
         var t = 0.0
 
         while (fuel.pos.x < goalPos.x) {
-            fuel.update(0.01, 1)
-            t+=0.01
+            fuel.update(LOOP_PERIOD, 1)
+            t += LOOP_PERIOD
         }
 
         return t

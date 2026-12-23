@@ -2,6 +2,7 @@ package frc.team2471.frc2026.tests
 
 import frc.team2471.frc2026.OI
 import frc.team2471.frc2026.Drive
+import org.team2471.frc.lib.environment.LOOP_PERIOD
 import org.team2471.frc.lib.units.asFeet
 import org.team2471.frc.lib.units.asRotation2d
 import org.team2471.frc.lib.units.degrees
@@ -216,7 +217,7 @@ import org.team2471.frc.lib.units.sin
 //fun Drive.slipCurrentTest(): Command {
 //    val timer = edu.wpi.first.wpilibj.Timer()
 //    return runCommand(Drive) {
-//        val volts = timer.get() * 0.01
+//        val volts = timer.get() * LOOP_PERIOD
 //        Logger.recordOutput("Test/StaterCurrent", Drive.modules.first().driveMotor.statorCurrent.valueAsDouble)
 //        Logger.recordOutput("Test/Volts", volts)
 //        Logger.recordOutput("Test/Velocity", Drive.modules.first().driveMotor.velocity.valueAsDouble)

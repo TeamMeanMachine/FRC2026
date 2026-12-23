@@ -48,7 +48,7 @@ object DriveConstants {
     private val wheelRadiusInches = 2.0 * (89.5 / 96.0) * (97.0 / 96.0)
     val robotWeight = 150.0.pounds
     //                          0.025 is a fudge
-    private val simulatedDriveInertia = 0.025 + robotWeight.asKilograms / 4.0 * wheelRadiusInches.inches.asMeters * wheelRadiusInches.inches.asMeters
+    private val simulatedDriveInertia = robotWeight.asKilograms / 4.0 * wheelRadiusInches.inches.asMeters * wheelRadiusInches.inches.asMeters
 
     // The steer motor uses any SwerveModule.SteerRequestType control request with the
     // output type specified by SwerveModuleConstants.SteerMotorClosedLoopOutput

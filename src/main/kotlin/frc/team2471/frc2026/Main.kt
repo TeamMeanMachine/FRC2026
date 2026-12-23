@@ -15,6 +15,7 @@ import org.team2471.frc.lib.control.isConnected
 import org.team2471.frc.lib.hardware.loggedMotors.MasterMotor
 import org.team2471.frc.lib.energy.BatteryLogger
 import org.team2471.frc.lib.environment.RobotType
+import org.team2471.frc.lib.environment.LOOP_PERIOD
 import org.team2471.frc.lib.environment.robotType
 import org.team2471.frc.lib.units.asFeet
 import org.wpilib.command3.Command
@@ -33,7 +34,7 @@ import java.net.NetworkInterface
  * the package after creating this project, you must also update the build.gradle file in the
  * project.
  */
-object Robot : LoggedOpModeRobot(0.01) { //TODO: AKIT Beta. EnablePeriodic
+object Robot : LoggedOpModeRobot(LOOP_PERIOD) { //TODO: AKIT Beta. EnablePeriodic
     val scheduler = Scheduler.getDefault()
     val isCompBot = getCompBotBoolean()
 

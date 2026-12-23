@@ -226,7 +226,8 @@ object Shooter: PeriodicMechanism {
 
     // ball trajectory angle
     @get:AutoLogOutput(key = "Shooter/Hood Angle Setpoint")
-    var hoodAngleSetpoint: Angle = hoodAngle
+    // Avoid a synchronous Phoenix status refresh before simulated CAN signals are initialized.
+    var hoodAngleSetpoint: Angle = if (isSim) HOOD_ZERO.degrees else hoodAngle
         set(value) {
             field = value.coerceIn(HOOD_ZERO.degrees, 45.0.degrees)
             hoodMotor.setControl(PositionVoltage(field).withFeedForward(0.0))

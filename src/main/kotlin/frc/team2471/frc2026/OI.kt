@@ -9,10 +9,12 @@ import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.logging.LoopLogger
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.applyDeadband
+import org.team2471.frc.lib.math.cube
 import org.team2471.frc.lib.math.deadband
 import org.team2471.frc.lib.math.normalize
 import org.team2471.frc.lib.units.degrees
 import org.wpilib.command3.button.CommandXboxController
+import org.wpilib.driverstation.GenericHID
 import org.wpilib.math.filter.Debouncer
 import org.wpilib.math.geometry.Pose2d
 import org.wpilib.math.geometry.Translation2d
@@ -24,14 +26,14 @@ import org.wpilib.util.Alert
 object OI: PeriodicMechanism {
     private val table = Telemetry.getTable("OI")
 
-    val rotationMultiplierEntry = table.getTunable("Rotation Multiplier", 0.8, true)
+    val rotationMultiplierEntry = table.getTunable("Rotation Multiplier", 1.0, true)
     val rotationMultiplier: Double
         get() = rotationMultiplierEntry.get()
 
     val driverController = CommandXboxController(0)
     val operatorController = CommandXboxController(1)
 
-    val deadbandDriver = 0.08
+    val deadbandDriver = 0.005
     val deadbandOperator = 0.1
 
     val rawDriveTranslationX: Double
@@ -54,7 +56,7 @@ object OI: PeriodicMechanism {
     val driveTranslationY: Double get() = driveTranslation.y
 
     val driveRotation: Double
-        get() = -driverController.rightX.deadband(deadbandDriver) * rotationMultiplier
+        get() = -driverController.rightX.deadband(deadbandDriver).cube()
 
     val driveLeftTrigger: Double
         get() = driverController.leftTrigger
@@ -166,6 +168,13 @@ object OI: PeriodicMechanism {
         LoopLogger.record("OI periodic")
         driverNotConnectedAlert.set(driverDebouncer.calculate(!driverController.isConnected))
         operatorNotConnectedAlert.set(operatorDebouncer.calculate(!operatorController.isConnected))
+        if (Drive.wheelsSlipping) {
+            driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 1.0)
+            driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 1.0)
+        } else {
+            driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 0.0)
+            driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 0.0)
+        }
         LoopLogger.record("OI periodic")
     }
 

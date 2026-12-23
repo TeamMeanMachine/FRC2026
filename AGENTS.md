@@ -49,5 +49,6 @@ Check `build.gradle` and `vendordeps/` for the versions actually used. Links mar
 | PhotonVision | [Docs](https://docs.photonvision.org/en/latest/index.html) | [Java API](https://javadocs.photonvision.org/release/) |
 | AdvantageKit | [Docs](https://docs.advantagekit.org/) | [Javadoc](https://docs.advantagekit.org/javadoc/index.html) |
 | AdvantageScope | [Docs](https://docs.advantagescope.org/) | No API documentation listed; AdvantageScope is an analysis application. |
-
+| Meanlib |  | [GitHub Source](https://github.com/TeamMeanMachine/meanlib) |
+| FRC Mean Machine GitHub |  | [GitHub](https://github.com/TeamMeanMachine) Repositories of past & current robot code.|
 

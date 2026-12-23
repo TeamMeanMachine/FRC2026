@@ -196,7 +196,7 @@ object Turret: PeriodicMechanism {
         get() = true//(turretPigeonIsConnected && turretMotor.fault_RemoteSensorDataInvalid.value)
 
     @get:AutoLogOutput(key = "Turret/fieldCentricSetpoint")
-    var fieldCentricSetpoint: Angle = fieldCentricAngle
+    var fieldCentricSetpoint: Angle = 0.0.degrees
         set(value) {
             if (isReal) {
                 val turretGyroFieldCentricAngle = fieldCentricAngle
