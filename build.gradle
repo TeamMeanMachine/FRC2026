@@ -123,9 +123,10 @@ test {
 }
 
 // Simulation configuration (e.g. environment variables).
-wpi.sim.addGui().defaultEnabled = true
-wpi.sim.addDriverstation()
-wpi.sim.addWebsocketsServer().defaultEnabled = true
+def replayRun = System.getenv("FRC_REPLAY") == "true"
+wpi.sim.addGui().defaultEnabled = !replayRun
+wpi.sim.addDriverstation().defaultEnabled = !replayRun
+wpi.sim.addWebsocketsServer().defaultEnabled = !replayRun
 
 application.mainClass = ROBOT_MAIN_CLASS
 
