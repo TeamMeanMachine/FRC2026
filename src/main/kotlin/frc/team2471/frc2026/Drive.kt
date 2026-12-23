@@ -52,6 +52,7 @@ import org.wpilib.math.geometry.Translation3d
 import org.wpilib.math.interpolation.Interpolator
 import org.wpilib.math.interpolation.InverseInterpolator
 import org.wpilib.math.kinematics.ChassisVelocities
+import org.wpilib.math.filter.Debouncer
 import org.wpilib.system.Timer
 import org.wpilib.units.measure.Angle
 import org.wpilib.math.kinematics.SwerveModuleVelocity
@@ -158,6 +159,9 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         LoopLogger.record("super Drive periodic")
         super.periodic()
         LoopLogger.record("super Drive periodic")
+
+        updateWheelSlip()
+        wheelSlipDetected = wheelSlipDebouncer.calculate(wheelSlipFactor > 0.0)
 
         if (RobotState.isTeleopEnabled()) {
             if (increaseDriveCurrent != prevIncreaseDriveCurrent) {
@@ -268,6 +272,10 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
     const val WHEEL_SLIP_MIN = 0.06
     const val WHEEL_SLIP_MAX = 0.3
 
+    private val wheelSlipDebouncer = Debouncer(0.1, Debouncer.DebounceType.BOTH)
+    private var wheelSlipDetected = false
+    private var wheelSlipRawValue = 0.0
+
     /**
      * A value representing wheel slippage from 0.0 (not slipping) to 1.0 (very slippy, swerve odometry not trustworthy).
      */
@@ -276,23 +284,27 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         return ((wheelSlipRaw - WHEEL_SLIP_MIN) / (WHEEL_SLIP_MAX - WHEEL_SLIP_MIN)).coerceIn(0.0, 1.0)
     }
 
-    /**
-     * The mean absolute deviation of the translation components of the wheels.
-     */
+    /** Mean absolute deviation of module translation-speed magnitudes after removing gyro-estimated rotation. */
     @get:AutoLogOutput(key = "Swerve/WheelsSlipRaw")
-    val wheelSlipRaw: Double get() {
-        val moduleRotationComponents = Array(moduleStates.size) {
-            val state = SwerveModuleVelocity()
-            state.velocity = gyroYawRate.asRadiansPerSecond * moduleLocations[it].norm
-            state.angle = moduleLocations[it].angle.get() + 90.0.degrees.asRotation2d
-            return@Array state
+    val wheelSlipRaw: Double get() = wheelSlipRawValue
+
+    private fun updateWheelSlip() {
+        val states = moduleStates.map { SwerveModuleVelocity(it.velocity, it.angle) }
+        val yawRate = gyroYawRate.asRadiansPerSecond
+        val moduleTranslations = states.mapIndexed { i, state ->
+            val location = moduleLocations[i]
+            val wheelVelocity = Translation2d(state.velocity, state.angle)
+            val rotationVelocity = Translation2d(
+                yawRate * location.norm,
+                location.angle.get() + 90.0.degrees.asRotation2d
+            )
+            wheelVelocity - rotationVelocity
         }
+        val moduleTranslationNorms = moduleTranslations.map { it.norm }.sorted()
 
-        val moduleTranslationNorms = Array(moduleStates.size) { i ->
-            (Translation2d(moduleStates[i].velocity, moduleStates[i].angle) - Translation2d(moduleRotationComponents[i].velocity, moduleRotationComponents[i].angle)).norm
-        }.apply{ sort() }
-
-        val mad = moduleTranslationNorms.map {(moduleTranslationNorms.average() - it).absoluteValue}.average()
+        wheelSlipRawValue = moduleTranslationNorms
+            .map { (moduleTranslationNorms.average() - it).absoluteValue }
+            .average()
 
         val accelerationDiff = (acceleration - Translation2d(pigeon2.accelerationX.value.asMetersPerSecondSquared, pigeon2.accelerationY.value.asMetersPerSecondSquared)).norm
         Logger.recordOutput("Swerve/DriveGyroAccelerationDifference", accelerationDiff)
@@ -318,12 +330,11 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 //        val threshold = 0.09 // mad
 //        return mad > threshold
 
-        return mad
     }
 
     @get:AutoLogOutput(key = "Swerve/WheelsSlipping")
     val wheelsSlipping: Boolean get() {
-        return wheelSlipFactor > 0.0
+        return wheelSlipDetected
     }
 
 
