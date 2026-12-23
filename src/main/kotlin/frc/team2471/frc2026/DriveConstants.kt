@@ -276,15 +276,15 @@ object DriveConstants {
                         //couldn't find prefs
                         println("Module $id has missing Preferences, setting to encoders Offset: ${magnetSensorOffset.asDegrees.roundToInt()}")
                         Preferences.setDouble("Module $id Offset", magnetSensorOffset.asDegrees)
-                        Alert("missingOffsetPrefs-$id", "Module $id had missing offset prefs", Alert.Level.MEDIUM).set(true)
+                        Alert("Module $id had missing offset prefs", Alert.Level.MEDIUM).set(true)
                     } else if (prefsOffset.asDegrees.roundToInt() != magnetSensorOffset.asDegrees.roundToInt()) {
                         //offsets are different, default to prefs
                         println("Module $id has conflicting offsets. prefsOffset: ${prefsOffset.asDegrees.round(2)} encoders Offset: ${magnetSensorOffset.asDegrees.round(2)}")
                         magnetSensorOffset = prefsOffset
-                        Alert("conflictingEncoderOffsets-$id", "Module $id had conflicting encoder offsets", Alert.Level.MEDIUM).set(true)
+                        Alert("Module $id had conflicting encoder offsets", Alert.Level.MEDIUM).set(true)
                     }
                 } else {
-                    Alert("cancoderDisconnectedOnInit-$id", "Module $id CANCoder Disconnected On INIT", Alert.Level.HIGH).set(true)
+                    Alert("Module $id CANCoder Disconnected On INIT", Alert.Level.HIGH).set(true)
                 }
             }
 
