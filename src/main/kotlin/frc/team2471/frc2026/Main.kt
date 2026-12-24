@@ -18,6 +18,7 @@ import org.team2471.frc.lib.environment.RobotType
 import org.team2471.frc.lib.environment.LOOP_PERIOD
 import org.team2471.frc.lib.environment.robotType
 import org.team2471.frc.lib.units.asFeet
+import org.team2471.frc.lib.whimsy.SnakeOpMode
 import org.wpilib.command3.Command
 import org.wpilib.command3.Mechanism
 import org.wpilib.command3.Scheduler
@@ -25,6 +26,7 @@ import org.wpilib.driverstation.DriverStationDisplay
 import org.wpilib.driverstation.RobotState
 import org.wpilib.framework.RobotBase
 import org.wpilib.hardware.hal.HAL
+import org.wpilib.hardware.hal.RobotMode
 import java.net.NetworkInterface
 
 
@@ -76,12 +78,13 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
         // Tells FRC we use Kotlin
         HAL.reportUsage("Language", "Kotlin")
 
-        DriverStationDisplay.addLine(
+        val displayText =
             "  ^~^  ,\n" +
             " ('Y') ) meow\n" +
             " /   \\/\n" +
             "(\\|||/) "
-        )
+
+        DriverStationDisplay.addLine(displayText)
         DriverStationDisplay.updateLines()
 
         // Set up data receivers & replay source
@@ -110,7 +113,11 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
         SignalLogger.setPath("/home/systemcore/logs/")
         SignalLogger.start()
 
-        // Adds autos to driver station
+        addOpMode(RobotMode.UTILITY, "waiting") {
+            SnakeOpMode(OI.driverController) { displayText }
+        }
+
+        // Adds autos to driver station (and publishes OpModes)
         Autonomous.addOpModes()
 
         // Call all subsystems, make sure their init's run
