@@ -45,24 +45,24 @@ object Talons { // TalonFX CTRE motors
 
 
 
-    val INTAKE_DEPLOY_0 = 21 bus Bus.CAN_0
-    val INTAKE_DEPLOY_1 = (if (Robot.isCompBot) 20 else -1) bus Bus.CAN_0
-    val INTAKE_ROLLER_0 = 12 bus Bus.CAN_0
-    val INTAKE_ROLLER_1 = 13 bus Bus.CAN_0
+    val INTAKE_DEPLOY_0 = 21 bus Bus.CAN_1
+    val INTAKE_DEPLOY_1 = (if (Robot.isCompBot) 20 else -1) bus Bus.CAN_1
+    val INTAKE_ROLLER_0 = 12 bus Bus.CAN_1
+    val INTAKE_ROLLER_1 = 13 bus Bus.CAN_1
 
-    val SHOOTER_HOOD = 6 bus Bus.CAN_0
+    val SHOOTER_HOOD = 6 bus Bus.CAN_1
 
     // if electrical problem, add 1 (they started at 1 smh)
-    val SHOOTER_0 = 4 bus Bus.CAN_0
-    val SHOOTER_1 = 5 bus Bus.CAN_0
+    val SHOOTER_0 = 4 bus Bus.CAN_1
+    val SHOOTER_1 = 5 bus Bus.CAN_1
 
-    val TURRET_0 = 7 bus Bus.CAN_0
-    val TURRET_1 = 8 bus Bus.CAN_0
+    val TURRET_0 = 7 bus Bus.CAN_1
+    val TURRET_1 = 8 bus Bus.CAN_1
 
-    val SPIN_0 = 2 bus Bus.CAN_0
-    val SPIN_1 = 3 bus Bus.CAN_0
-    val SIDETAKE = 19 bus Bus.CAN_0
-    val UPTAKE = 18 bus Bus.CAN_0
+    val SPIN_0 = 2 bus Bus.CAN_1
+    val SPIN_1 = 3 bus Bus.CAN_1
+    val SIDETAKE = 19 bus Bus.CAN_1
+    val UPTAKE = 18 bus Bus.CAN_1
 }
 
 object CANCoders {
@@ -71,10 +71,10 @@ object CANCoders {
     val BACK_RIGHT = 32
     val BACK_LEFT = 33
 
-    val TURRET_0 = 35 bus Bus.CAN_0
-    val TURRET_1 = 36 bus Bus.CAN_0
+    val TURRET_0 = 35 bus Bus.CAN_1
+    val TURRET_1 = 36 bus Bus.CAN_1
 
-    val HOOD = 37 bus Bus.CAN_0
+    val HOOD = 37 bus Bus.CAN_1
 }
 
 object PWMPort {
@@ -85,7 +85,7 @@ object ServoPort {
 
 object CANSensors {
     val PIGEON = 34
-    val TURRET_PIGEON = 37 bus Bus.CAN_0
+    val TURRET_PIGEON = 37 bus Bus.CAN_1
 }
 
 object I2CPort {

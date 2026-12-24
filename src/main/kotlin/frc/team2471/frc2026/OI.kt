@@ -88,12 +88,6 @@ object OI: PeriodicMechanism {
     val operatorRightY: Double
         get() = operatorController.rightY.deadband(deadbandOperator)
 
-    private val driverNotConnectedAlert: Alert = Alert("DRIVER JOYSTICK DISCONNECTED", Alert.Level.HIGH)
-    private val operatorNotConnectedAlert: Alert = Alert("OPERATOR JOYSTICK DISCONNECTED", Alert.Level.HIGH)
-    private val driverDebouncer = Debouncer(0.05)
-    private val operatorDebouncer = Debouncer(0.05)
-
-
 
     init {
         println("OI initialization")
@@ -166,8 +160,6 @@ object OI: PeriodicMechanism {
 
     override fun periodic() {
         LoopLogger.record("OI periodic")
-        driverNotConnectedAlert.set(driverDebouncer.calculate(!driverController.isConnected))
-        operatorNotConnectedAlert.set(operatorDebouncer.calculate(!operatorController.isConnected))
         if (Drive.wheelsSlipping) {
             driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 1.0)
             driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 1.0)

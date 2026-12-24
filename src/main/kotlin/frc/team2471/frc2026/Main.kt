@@ -102,11 +102,13 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
             }
         }
 
-        SignalLogger.setPath("")
-        SignalLogger.stop()
-
+        // Tell Logger to look for vendor logs
+        Logger.setVendorLogDirectory("/home/systemcore/logs/")
         // Start AdvantageKit logger
         Logger.start()
+
+        SignalLogger.setPath("/home/systemcore/logs/")
+        SignalLogger.start()
 
         // Adds autos to driver station
         Autonomous.addOpModes()
