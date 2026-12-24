@@ -3,6 +3,7 @@ package frc.team2471.frc2026
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.commands.periodic
+import org.team2471.frc.lib.control.rumble
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.applyDeadband
 import org.team2471.frc.lib.math.cube
@@ -10,7 +11,6 @@ import org.team2471.frc.lib.math.deadband
 import org.team2471.frc.lib.math.normalize
 import org.team2471.frc.lib.units.degrees
 import org.wpilib.command3.button.CommandXboxController
-import org.wpilib.driverstation.GenericHID
 import org.wpilib.math.geometry.Pose2d
 import org.wpilib.math.geometry.Translation2d
 import org.wpilib.opmode.PeriodicOpMode
@@ -160,17 +160,14 @@ object OI {
         }
 
         override fun disabledPeriodic() {
-            driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 0.0)
-            driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 0.0)
+            driverController.rumble(0.0)
         }
 
         override fun periodic() {
             if (Drive.wheelsSlipping) {
-                driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 1.0)
-                driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 1.0)
+                driverController.rumble(1.0)
             } else {
-                driverController.hid.setRumble(GenericHID.RumbleType.LEFT_RUMBLE, 0.0)
-                driverController.hid.setRumble(GenericHID.RumbleType.RIGHT_RUMBLE, 0.0)
+                driverController.rumble(0.0)
             }
         }
 
