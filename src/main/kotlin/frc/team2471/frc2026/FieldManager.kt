@@ -4,7 +4,6 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import org.littletonrobotics.junction.AutoLogOutput
 import org.littletonrobotics.junction.Logger
-import org.littletonrobotics.junction.networktables.LoggedNetworkChooser
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
@@ -13,6 +12,7 @@ import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.isBlueAlliance
 import org.team2471.frc.lib.environment.isRedAlliance
 import org.team2471.frc.lib.logging.getTunable
+import org.team2471.frc.lib.logging.publish
 import org.team2471.frc.lib.math.angleTo
 import org.team2471.frc.lib.math.toPose2d
 import org.team2471.frc.lib.units.*
@@ -24,6 +24,7 @@ import org.wpilib.fields.Field
 import org.wpilib.fields.FieldTag
 import org.wpilib.fields.Fields
 import org.wpilib.telemetry.Telemetry
+import org.wpilib.tunable.Selectable
 import kotlin.jvm.optionals.getOrNull
 import kotlin.math.absoluteValue
 import kotlin.math.floor
@@ -51,19 +52,19 @@ object FieldManager {
     val blueHubTags = allAprilTags.filter { it.id in 18..21 || it.id in 24..27 }
     val hubTags = redHubTags + blueHubTags
 
-    val overrideAutoWinnerChooser: LoggedNetworkChooser<String?> =
-        LoggedNetworkChooser<String?>("Override Auto Winner").apply {
+    val overrideAutoWinnerChooser: Selectable<String?> =
+        Selectable<String?>().apply {
             addDefault("No Override", null)
             add("Red", "R")
             add("Blue", "B")
-        }
+        }.publish("Override Auto Winner")
 
-    val preferredPassingSideChooser: LoggedNetworkChooser<PassingSide> =
-        LoggedNetworkChooser<PassingSide>("Preferred Passing Side").apply {
+    val preferredPassingSideChooser: Selectable<PassingSide> =
+        Selectable<PassingSide>().apply {
             addDefault("Both", PassingSide.BOTH)
             add("Outpost", PassingSide.OUTPOST)
             add("Depot", PassingSide.DEPOT)
-        }
+        }.publish("Preferred Passing Side")
 
     val trenchAreaWidth = 50.0.inches
     val trenchAreaLength = 27.0.inches
@@ -260,11 +261,11 @@ object FieldManager {
 
     @get:AutoLogOutput(key = "FieldManager/gameData")
     val gameData: String
-        get() = overrideAutoWinnerChooser.get() ?: rawGameData
+        get() = overrideAutoWinnerChooser.selected ?: rawGameData
 
     @get:AutoLogOutput(key = "FieldManager/preferredPassingSide")
     val preferredPassingSide: PassingSide
-        get() = preferredPassingSideChooser.get() ?: PassingSide.BOTH
+        get() = preferredPassingSideChooser.selected ?: PassingSide.BOTH
 
     @get:AutoLogOutput(key = "FieldManager/redWonAuto")
     val redWonAuto: Boolean

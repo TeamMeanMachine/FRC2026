@@ -34,7 +34,7 @@ import java.net.NetworkInterface
  * the package after creating this project, you must also update the build.gradle file in the
  * project.
  */
-object Robot : LoggedOpModeRobot(LOOP_PERIOD) { //TODO: AKIT Beta. EnablePeriodic
+object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
     val scheduler = Scheduler.getDefault()
     val isCompBot = getCompBotBoolean()
 
@@ -149,20 +149,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) { //TODO: AKIT Beta. EnablePeriodi
         }
 
         // Scheduler logging
-        Logger.recordOutput("Scheduler/scheduler", scheduler)
-
-        var allCommandsRuntime = 0.0
-        scheduler.runningCommands.forEach {
-            val runtimeS = scheduler.lastCommandRuntimeMs(it) / 1000.0
-            allCommandsRuntime += runtimeS
-            if (runtimeS >= 0.0) {
-                Logger.recordOutput("Scheduler/CommandRuntime/${it.name()}", runtimeS)
-            }
-        }
-        Logger.recordOutput("Scheduler/CommandRuntime/ALL", allCommandsRuntime)
-        Logger.recordOutput("Scheduler/totalRuntime", scheduler.lastRuntimeMs() / 1000.0)
-
-
+        Logger.recordOutput("Scheduler", scheduler)
 
         LoopLogger.record("BatteryLogger update")
         BatteryLogger.logData()
@@ -171,15 +158,18 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) { //TODO: AKIT Beta. EnablePeriodi
         LoopLogger.record("Robot periodic()")
     }
 
+    /** This function is called periodically during enabled modes.  */
+    override fun enabledPeriodic() {}
+
     /** This function is called once when the robot is disabled.  */
-    override fun disabledInit() {
+    override fun disabledStart() {
         println("Robot disabled init")
         Drive.coastMode()
         beforeFirstEnable = false // disabledInit is called after the robot is enabled. Does not get called on robot init
     }
 
     /** Function called once when the robot exits disabled state. Similar to enabledInit */
-    override fun disabledExit() {
+    override fun disabledEnd() {
         println("Robot disabled exit")
         Drive.brakeMode()
     }
@@ -188,7 +178,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) { //TODO: AKIT Beta. EnablePeriodi
     override fun disabledPeriodic() {}
 
     /** This function is called once when the robot is first started up in sim.  */
-    override fun simulationInit() {}
+    override fun simulationStart() {}
 
     /** This function is called when the driver station connects.  */
     override fun driverStationConnected() {
