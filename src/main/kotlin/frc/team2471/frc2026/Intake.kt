@@ -273,7 +273,7 @@ object Intake: PeriodicMechanism {
     private fun homeMotorOut(motor: TalonFX, hitHardStopSupplier: () -> Boolean): Command = command("HomeMotorOut") {
         val timer = Timer()
         timer.start()
-        this.periodic {
+        periodic {
             if ((hitHardStopSupplier.invoke() && timer.get() > 0.5) || timer.get() > 6.0) {
                 stop()
             } else {
@@ -287,7 +287,7 @@ object Intake: PeriodicMechanism {
     }
 
     fun pulse() = command("pulse", this) {
-        this.periodic {
+        periodic {
             if (Robot.isAutonomous || OI.driverController.rightTrigger > 0.75) {
                 stow()
                 wait(0.25.seconds)
