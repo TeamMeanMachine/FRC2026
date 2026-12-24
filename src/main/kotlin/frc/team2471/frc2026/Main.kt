@@ -18,7 +18,7 @@ import org.team2471.frc.lib.environment.RobotType
 import org.team2471.frc.lib.environment.LOOP_PERIOD
 import org.team2471.frc.lib.environment.robotType
 import org.team2471.frc.lib.units.asFeet
-import org.team2471.frc.lib.whimsy.SnakeOpMode
+import org.team2471.frc.lib.whimsy.ArcadeOpMode
 import org.wpilib.command3.Command
 import org.wpilib.command3.Mechanism
 import org.wpilib.command3.Scheduler
@@ -114,7 +114,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
         SignalLogger.start()
 
         addOpMode(RobotMode.UTILITY, "waiting") {
-            SnakeOpMode(OI.driverController) { displayText }
+            ArcadeOpMode(OI.driverController) { displayText }
         }
 
         // Adds autos to driver station (and publishes OpModes)
