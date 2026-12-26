@@ -20,6 +20,24 @@ WPILOG is the binary log format used by logging libraries in the FRC ecosystem. 
 
    The default output is plaintext. Use `--json`, `--jsonl`/`--ndjson`, or `--csv` when another format is more useful.
 
+## Handling `.wpilogxz` files
+
+AdvantageKit writes XZ-compressed `.wpilogxz` logs. Standard integrity checks like `xz -l` may report `Compressed data is corrupt` if the process exited before writing the XZ EOF trailer, even when the inner WPILOG data is intact.
+
+Use streaming decompression instead of rejecting the file:
+
+```python
+import lzma
+
+with open("./example.wpilogxz", "rb") as f:
+    dec = lzma.LZMADecompressor()
+    raw = dec.decompress(f.read())  # dec.eof may be False if the trailer is missing
+```
+
+Confirm the decompressed bytes start with `b"WPILOG"`, and check whether the final WPILOG record parsed cleanly rather than relying on `xz -l`.
+
+If `node`/`pnpm` are not installed, you can parse the decompressed bytes directly using Python's stdlib `struct` module (or save `raw` to a `.wpilog` file if using another tool).
+
 ## Analyzing logs
 
 Use `parseDataLog` to parse DataLog bytes. Filter by `entry.name` and narrow on `type`:
@@ -88,6 +106,20 @@ When DriverStation logging is on, every WPILOG has these `boolean` entries:
 | `/DS:estop`      | `true` if e-stopped.                                                |
 
 The mode flags (`autonomous`, `test`) reflect what the DS _would_ run if enabled, so check `/DS:enabled` together with them. Timestamps are microseconds (`number`). They can be negative for values set before logging started, such as NetworkTables values published before the log was opened.
+
+### AdvantageKit DriverStation entries
+
+Direct AdvantageKit logs use `/DriverStation/*` entries instead of `/DS:*`:
+
+| Entry                           | Meaning                                                             |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `/DriverStation/Enabled`        | `boolean` — `true` while the robot is enabled.                      |
+| `/DriverStation/RobotMode`      | `string` — e.g. `UNKNOWN`, `TELEOPERATED`, `UTILITY`.               |
+| `/DriverStation/OpMode`         | `string` — active OpMode name.                                      |
+| `/DriverStation/EmergencyStop`  | `boolean` — `true` if e-stopped.                                    |
+| `/DriverStation/DSAttached`     | `boolean` — `true` when a Driver Station is connected.              |
+
+AdvantageKit logs may also record initial values at timestamp `0` and offset runtime timestamps by system uptime (large microsecond values), so compute run duration from the min/max **non-zero** timestamps (or `/Timestamp`).
 
 ### Tracking enable/mode durations
 

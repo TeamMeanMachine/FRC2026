@@ -68,7 +68,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
     val fieldManager = FieldManager
     val aimUtils = AimUtils
 
-    val allMechanisms: Array<PeriodicMechanism> = arrayOf(drive, intake, shooter, turret, spindexer, oi)
+    val allMechanisms: Array<PeriodicMechanism> = arrayOf(drive, intake, shooter, turret, spindexer)
 
     var beforeFirstEnable = true
         private set

@@ -22,6 +22,7 @@
 - Confirm the console says AdvantageKit is replaying the requested path and does not report that the log was not produced by AdvantageKit. Gradle can still say `BUILD SUCCESSFUL` after that replay-reader error.
 - Confirm a non-empty `<source>_sim.wpilog` was created, then compare Driver Station mode/enable transitions and relevant input/output signals between source and replay logs. Check joystick axis entries before claiming joystick-driven behavior; an autonomous run does not test joystick inputs.
 - Report simulation warnings such as stale CAN signals or missing vision updates, and distinguish simulated pose tracking from real-robot validation.
+- When starting a replay, share an ETA with the user based on the source log's duration (plus Gradle/startup overhead when running in real time, e.g. when `setUseTiming(false)` is not enabled), and report back if it runs noticeably longer than expected.
 
 ### Motor simulation and hardware configuration
 
