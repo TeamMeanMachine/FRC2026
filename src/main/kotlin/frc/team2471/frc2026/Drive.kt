@@ -36,7 +36,6 @@ import org.team2471.frc.lib.units.metersPerSecondSquared
 import org.team2471.frc.lib.units.perSecond
 import org.team2471.frc.lib.units.radians
 import org.team2471.frc.lib.units.unWrap
-import org.team2471.frc.lib.vision.Fiducial
 import org.team2471.frc.lib.vision.PipelineConfig
 import org.team2471.frc.lib.vision.QuixVisionCamera
 import org.team2471.frc.lib.vision.photonVision.PhotonVisionCamera
@@ -112,7 +111,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
     private var resetPoseTime = 0.0
 
-    val localizer = PoseLocalizer(Fiducial.constructFiducialList(FieldManager.allAprilTags), cameras)
+    val localizer = PoseLocalizer(FieldManager.allAprilTags.toTypedArray(), cameras)
 
     // Drive Feedback controllers
     override val autoPilot = createAPObject(Double.POSITIVE_INFINITY.inchesPerSecond, 100.0.metersPerSecondSquared, 2.0.metersPerSecondSquared.perSecond, 0.5.inches, 1.0.degrees)
@@ -135,7 +134,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
     @get:AutoLogOutput(key = "Drive/slowDrive")
     val slowDrive: Boolean
         get() = AimUtils.isAimingAtGoal &&
-            (Shooter.isShooting || OI.driverController.rightStickButton || (Shooter.doAutoShoot && !Drive.cameraDisconnected && FieldManager.shouldShoot && Drive.useAprilTags))
+            (Shooter.isShooting || OI.driverController.rightStickButton || (Shooter.doAutoShoot && !cameraDisconnected && FieldManager.shouldShoot && useAprilTags))
                     && !FieldManager.inNoShootArea
                     && !OI.driverController.rightBumperButton
 
