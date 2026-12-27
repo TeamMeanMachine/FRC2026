@@ -16,6 +16,7 @@ import org.team2471.frc.lib.hardware.loggedMotors.MasterMotor
 import org.team2471.frc.lib.energy.BatteryLogger
 import org.team2471.frc.lib.environment.RobotType
 import org.team2471.frc.lib.environment.LOOP_PERIOD
+import org.team2471.frc.lib.environment.kittyyyyyy
 import org.team2471.frc.lib.environment.robotType
 import org.team2471.frc.lib.units.asFeet
 import org.team2471.frc.lib.whimsy.ArcadeOpMode
@@ -78,15 +79,6 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
         // Tells FRC we use Kotlin
         HAL.reportUsage("Language", "Kotlin")
 
-        val displayText =
-            "  ^~^  ,\n" +
-            " ('Y') ) meow\n" +
-            " /   \\/\n" +
-            "(\\|||/) "
-
-        DriverStationDisplay.addLine(displayText)
-        DriverStationDisplay.updateLines()
-
         // Set up data receivers & replay source
         when (robotType) {
             RobotType.REAL -> { // Running on a real robot, log to a USB stick ("/U/logs")
@@ -113,9 +105,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
         SignalLogger.setPath("/home/systemcore/logs/")
         SignalLogger.start()
 
-        addOpMode(RobotMode.UTILITY, "waiting") {
-            ArcadeOpMode(OI.driverController) { displayText }
-        }
+        addOpMode(RobotMode.UTILITY, "waiting") { ArcadeOpMode(OI.driverController) { kittyyyyyy } }
 
         // Adds autos to driver station (and publishes OpModes)
         Autonomous.addOpModes()

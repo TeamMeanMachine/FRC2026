@@ -157,15 +157,15 @@ object OI {
         }
 
         override fun disabledPeriodic() {
-            driverController.rumble(0.0)
+//            driverController.rumble(0.0)
         }
 
         override fun periodic() {
-            if (Drive.wheelsSlipping) {
-                driverController.rumble(1.0)
-            } else {
-                driverController.rumble(0.0)
-            }
+//            if (Drive.wheelsSlipping) {
+//                driverController.rumble(1.0)
+//            } else {
+//                driverController.rumble(0.0)
+//            }
         }
 
         override fun start() { println("Teleop Mode start!") }
