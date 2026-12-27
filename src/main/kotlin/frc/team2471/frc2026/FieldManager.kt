@@ -33,7 +33,7 @@ import kotlin.math.sign
 object FieldManager {
     private val table = Telemetry.getTable("FieldManager")
 
-    val aprilTagFieldLayout: Field = Field.loadField(Fields.DEFAULT_FIELD)
+    val aprilTagFieldLayout: Field = Field.loadField(Fields.DEFAULT_FIELD) // TODO: Publish this to the ParticleFilter. Use FieldImage pixels, image, img width/height (get path/file from python?), length, width, tags. (don't bother with FTC or orgin). + WPILIB version check
     val allAprilTags: List<FieldTag> = aprilTagFieldLayout.tags
 
     // x
