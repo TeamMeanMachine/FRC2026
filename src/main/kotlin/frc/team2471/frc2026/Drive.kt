@@ -15,7 +15,7 @@ import org.team2471.frc.lib.hardware.ctre.currentLimits
 import org.team2471.frc.lib.hardware.ctre.modifyConfiguration
 import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.demoSpeed
-import org.team2471.frc.lib.environment.isBlueAlliance
+import org.team2471.frc.lib.environment.isRedAlliance
 import org.team2471.frc.lib.hardware.ctre.PhoenixUtil
 import org.team2471.frc.lib.localization.PoseLocalizer
 import org.team2471.frc.lib.logging.getTunable
@@ -144,9 +144,6 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
         useMapleSim = true
 
-        // MUST start inside the field on bootup for accurate heading measurements due to a Particle Filter bug.
-        pose = Pose2d(3.0, 3.0, heading)
-
         println("max acceleration ${DriveConstants.kMaxAcceleration.asMetersPerSecondSquared}")
 
         localizer.trackAllTags()
@@ -239,7 +236,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         // Modify input to center in trench
         val joystickWithTrenchAlign = (rawJoystick.normalize() + FieldManager.trenchAlignTranslationModifier * rawJoystick.x.absoluteValue).normalize()
         // Apply modified power to joystick vector and flip depending on alliance
-        val joystickTranslation = joystickWithTrenchAlign * power * if (isBlueAlliance) -1.0 else 1.0
+        val joystickTranslation = joystickWithTrenchAlign * power * if (isRedAlliance) -1.0 else 1.0
 
         val rawJoystickRotation = OI.driveRotation
         // Cube rotation input and apply demoSpeed
@@ -250,8 +247,9 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
     var inSnakeMode = false
     fun snakeMode(): Command = command("snakeMode", Drive) {
+        println("Enter snake mode")
         periodic {
-            println("snake mode")
+//            println("snake mode")
             inSnakeMode = true
             val driveTranslation = OI.driveTranslation
             if (driveTranslation.norm > 0.1) {
@@ -259,13 +257,14 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
                     atan2(
                         driveTranslation.x,
                         -driveTranslation.y
-                    ).radians.asRotation2d - Rotation2d(90.0.degrees)
+                    ).radians.asRotation2d + Rotation2d(90.0.degrees)
                 )
             } else {
                 driveVelocity(getChassisVelocitiesFromJoystick().apply { omega = 0.0 })
             }
         }
     }.onExit {
+        println("Exit Snake Mode")
         inSnakeMode = false
     }
 

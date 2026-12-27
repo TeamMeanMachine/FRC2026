@@ -46,9 +46,6 @@ object OI {
             }
         }
 
-    val driveTranslationX: Double get() = driveTranslation.x
-    val driveTranslationY: Double get() = driveTranslation.y
-
     val driveRotation: Double
         get() = -driverController.rightX.deadband(deadbandDriver).cube()
 
