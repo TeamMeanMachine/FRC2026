@@ -195,6 +195,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         Logger.recordOutput("Swerve/Localizer Raw", localizer.rawPose)
         Logger.recordOutput("Swerve/Localizer", localizer.pose)
         Logger.recordOutput("Swerve/SingleTagPose", localizer.singleTagPose)
+//        Logger.recordOutput("Swerve/TrigTagsPose", localizer.trigTagsPose)
 
         LoopLogger.record("Drive periodic")
     }
