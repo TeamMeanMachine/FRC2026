@@ -35,8 +35,8 @@ object Autonomous: Autonomi() {
         // AutoRoutine("My Cool Auto", myCoolAutoCommand(), { paths["coolPath"]!!.getInitialPose(Drive.flipChoreoPaths) }, { Drive.driveVelocity(paths["coolPath"]!!.getInitialSample(Drive.flipChoreoPaths).chassisSpeeds) }
         AutoRoutine("Eight Foot Straight", eightFootStraight()),
         AutoRoutine("Square Path Test", squarePathTest()),
-        AutoRoutine("Double Swipe Left", doubleSwipe(false)) { Drive.applyInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(false)) },
-        AutoRoutine("Double Swipe Right", doubleSwipe(true)) { Drive.applyInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(true)) },
+        AutoRoutine("Double Swipe Left", doubleSwipe(false)) { Drive.setInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(false)) },
+        AutoRoutine("Double Swipe Right", doubleSwipe(true)) { Drive.setInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(true)) },
         AutoRoutine("Print for 20 seconds", printFor20Seconds()),
     )
 
