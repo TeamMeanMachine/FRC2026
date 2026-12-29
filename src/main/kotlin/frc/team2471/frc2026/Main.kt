@@ -130,6 +130,7 @@ object Robot : LoggedOpModeRobot(LOOP_PERIOD) {
             it.periodic()
             LoopLogger.record("${it.name} periodic()")
         }
+        FieldManager.periodic()
 
         // Runs the Scheduler.  This is responsible for polling buttons, adding newly scheduled
         // commands, running already-scheduled commands, removing finished or interrupted commands,

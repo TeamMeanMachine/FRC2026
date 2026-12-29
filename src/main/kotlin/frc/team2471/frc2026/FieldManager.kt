@@ -360,22 +360,20 @@ object FieldManager {
 
 //        Logger.recordOutput("FieldManager/TowerPoseRed", redTowerPose)
 //        Logger.recordOutput("FieldManager/TowerPoseBlue", blueTowerPose)
+    }
 
-        GlobalScope.launch {
-            periodicSuspend {
-                table.log("We Won Auto", weWonAuto)
-                table.log("HubCountdown", if (matchTime > 130.0) matchTime - 130.0 else if (matchTime < 30.0 || (matchTime < 55.0 && weWonAuto)) matchTime else (matchTime - 5) % 25.0)
-                table.log("ActiveHub",
-                    if (Robot.isAutonomous || matchTime > 130.0 || matchTime < 30.0) {
-                        "Both"
-                    } else if (isRedAlliance == hubIsActive) {
-                        "Red"
-                    } else {
-                        "Blue"
-                    }
-                )
+    fun periodic() {
+        table.log("We Won Auto", weWonAuto)
+        table.log("HubCountdown", if (matchTime > 130.0) matchTime - 130.0 else if (matchTime < 30.0 || (matchTime < 55.0 && weWonAuto)) matchTime else (matchTime - 5) % 25.0)
+        table.log("ActiveHub",
+            if (Robot.isAutonomous || matchTime > 130.0 || matchTime < 30.0) {
+                "Both"
+            } else if (isRedAlliance == hubIsActive) {
+                "Red"
+            } else {
+                "Blue"
             }
-        }
+        )
     }
 
     fun disableAutoHoodRetractionCommand() = command("disableAutoHoodRetractionCommand") {

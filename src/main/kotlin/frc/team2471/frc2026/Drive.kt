@@ -37,6 +37,7 @@ import org.team2471.frc.lib.units.perSecond
 import org.team2471.frc.lib.units.radians
 import org.team2471.frc.lib.units.unWrap
 import org.team2471.frc.lib.vision.PipelineConfig
+import org.team2471.frc.lib.vision.PipelineVisionPacket
 import org.team2471.frc.lib.vision.QuixVisionCamera
 import org.team2471.frc.lib.vision.photonVision.PhotonVisionCamera
 import org.wpilib.command3.Command
@@ -146,7 +147,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         println("max acceleration ${DriveConstants.kMaxAcceleration.asMetersPerSecondSquared}")
 
         localizer.trackAllTags()
-        localizer.disableSingleTagCalculation() // for loop times and we dont use it in 2026
+//        localizer.disableSingleTagCalculation() // for loop times and we dont use it in 2026
     }
 
     override fun periodic() {
@@ -171,9 +172,11 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
             }
         }
 
+        val latestCameraData = mutableListOf<PipelineVisionPacket>()
         // Update Vision
         cameras.forEach {
             it.updateInputs()
+            latestCameraData.add(it.latestMeasurement)
             Logger.recordOutput("Drive/Cameras/${it.cameraName} isConnected", it.isConnected)
         }
         LoopLogger.record("Drive camera updateInputs")
@@ -181,10 +184,9 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         // Update poses with processed particle filter estimates.
         localizer.updateWithLatestPoseEstimate()
         LoopLogger.record("Drive updateWithLatestPose")
-        // Create an odom measurement with a timestamp converted from phoenix time to fpga time.
         val poseMeasurement = PoseLocalizer.OdometryMeasurement(pose, stateTimestamp)
         // Publish the latest camera data to NT and also update pose from swerve odometry measurements.
-        localizer.update(poseMeasurement, cameras.map { it.latestMeasurement }, chassisVelocities, wheelSlipFactor)
+        localizer.update(poseMeasurement, latestCameraData, chassisVelocities, wheelSlipFactor)
         LoopLogger.record("Drive localizer")
 
         headingHistory.put(Timer.getMonotonicTimestamp(), heading.degrees)
@@ -195,7 +197,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
         Logger.recordOutput("Swerve/Localizer Raw", localizer.rawPose)
         Logger.recordOutput("Swerve/Localizer", localizer.pose)
         Logger.recordOutput("Swerve/SingleTagPose", localizer.singleTagPose)
-//        Logger.recordOutput("Swerve/TrigTagsPose", localizer.trigTagsPose)
+        Logger.recordOutput("Swerve/TrigTagsPose", localizer.trigTagsPose)
 
         LoopLogger.record("Drive periodic")
     }
