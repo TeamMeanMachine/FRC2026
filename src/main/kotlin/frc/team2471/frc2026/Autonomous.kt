@@ -9,6 +9,7 @@ import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.periodicTimeout
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
+import org.team2471.frc.lib.commands.onlyWhile
 import org.team2471.frc.lib.commands.priority
 import org.team2471.frc.lib.commands.unaryPlus
 import org.team2471.frc.lib.math.round
@@ -21,7 +22,6 @@ import org.team2471.frc.lib.units.seconds
 import org.wpilib.command3.Command
 import org.wpilib.command3.Scheduler
 import org.wpilib.hardware.hal.RobotMode
-import org.wpilib.math.geometry.Pose2d
 import kotlin.math.absoluteValue
 
 
@@ -35,8 +35,8 @@ object Autonomous: Autonomi() {
         // AutoRoutine("My Cool Auto", myCoolAutoCommand(), { paths["coolPath"]!!.getInitialPose(Drive.flipChoreoPaths) }, { Drive.driveVelocity(paths["coolPath"]!!.getInitialSample(Drive.flipChoreoPaths).chassisSpeeds) }
         AutoRoutine("Eight Foot Straight", eightFootStraight()),
         AutoRoutine("Square Path Test", squarePathTest()),
-        AutoRoutine("Double Swipe Left", doubleSwipe(false)),
-        AutoRoutine("Double Swipe Right", doubleSwipe(true)),
+        AutoRoutine("Double Swipe Left", doubleSwipe(false)) { Drive.applyInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(false)) },
+        AutoRoutine("Double Swipe Right", doubleSwipe(true)) { Drive.applyInitialChoreoSample(paths["doubleSwipeLeft"]?.mirrorY(true)) },
         AutoRoutine("Print for 20 seconds", printFor20Seconds()),
     )
 
@@ -45,9 +45,6 @@ object Autonomous: Autonomi() {
         // TestRoutine( Name, Command, { initFunction } )
         TestRoutine("Drive Set Angle Offsets", Drive.setAngleOffsets(), { Robot.disableAllDefaultCommands() }),
     )
-
-    /** Supplier that sets the robot's pose. */
-    override val drivePoseSetter: (Pose2d) -> Unit = { Drive.pose = it }
 
     /** Warmup function for speeding up auto loop times. Runs when selected auto changes. */
     override val warmupFunction: () -> Unit = {
@@ -100,8 +97,8 @@ object Autonomous: Autonomi() {
         +Drive.driveAlongChoreoPathCmd(paths["square"]!!, resetOdometry = true)
     }
 
-    private fun doubleSwipe(doSideToSideFlip: Boolean) = command("doubleSwipe") {
-        val path = paths["LeftSideDoubleSwipe"]!!.mirrorY(doSideToSideFlip)
+    private fun doubleSwipe(mirrorY: Boolean) = command("doubleSwipe") {
+        val path = paths["LeftSideDoubleSwipe"]!!.mirrorY(mirrorY)
         var pathPercentage = 0.0
         parallel({
 
@@ -182,6 +179,6 @@ object Autonomous: Autonomi() {
     fun warmupDriveAlongPath() = command("Warmup Drive Along Path", Drive) {
         val warmupPath = paths["eightFoot"]!!.mirrorY(true).mirrorX(true).rotateAround(true).flipped()
         await(Drive.driveAlongChoreoPathCmd(warmupPath.getSplit(0).get(), exitSupplier = { percent, error -> percent >= 1.0 || Robot.isEnabled}))
-        println("Warmup DAL")
-    }.priority(Command.LOWEST_PRIORITY + 1)
+        println("Auto Warmup DONE")
+    }.priority(Command.LOWEST_PRIORITY + 1).onlyWhile { Robot.isDisabled }
 }
