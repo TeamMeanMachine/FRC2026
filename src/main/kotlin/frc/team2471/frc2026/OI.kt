@@ -3,7 +3,7 @@ package frc.team2471.frc2026
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
 import org.team2471.frc.lib.commands.periodic
-import org.team2471.frc.lib.control.rumble
+import org.team2471.frc.lib.control.RazerWolverineController
 import org.team2471.frc.lib.logging.getTunable
 import org.team2471.frc.lib.math.applyDeadband
 import org.team2471.frc.lib.math.cube
@@ -24,8 +24,8 @@ object OI {
     val rotationMultiplier: Double
         get() = rotationMultiplierEntry.get()
 
-    val driverController = CommandXboxController(0)
-    val operatorController = CommandXboxController(1)
+    val driverController = RazerWolverineController(0)
+    val operatorController = RazerWolverineController(1)
 
     val deadbandDriver = 0.005
     val deadbandOperator = 0.1
@@ -106,7 +106,7 @@ object OI {
 
             driverController.rightTrigger(0.1)
                 .or(driverController.rightBumper())
-                .or(driverController.rightStick())
+                .or(driverController.rightClawGrip())
                 .whileTrue(Shooter.shootOrRamp())
 
             driverController.leftBumper().and(driverController.dpadDown().negate()).whileTrue(command("intake") {
@@ -118,7 +118,7 @@ object OI {
                 Intake.intakeState = Intake.IntakeState.OFF
             })
 
-            driverController.leftStick().onTrue(command("stowOrDeploy") {
+            driverController.leftClawGrip().onTrue(command("stowOrDeploy") {
                 if (Intake.isDeployed) {
                     Intake.stow()
                 } else {
@@ -157,14 +157,14 @@ object OI {
         }
 
         override fun disabledPeriodic() {
-//            driverController.rumble(0.0)
+//            driverController.setRumble(0.0)
         }
 
         override fun periodic() {
 //            if (Drive.wheelsSlipping) {
-//                driverController.rumble(1.0)
+//                driverController.setRumble(1.0)
 //            } else {
-//                driverController.rumble(0.0)
+//                driverController.setRumble(0.0)
 //            }
         }
 

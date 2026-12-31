@@ -6,17 +6,6 @@ import com.ctre.phoenix6.CANBus
 import org.team2471.frc.lib.hardware.CANDevice.Companion.bus
 import org.wpilib.hardware.bus.CANPort
 
-object AnalogSensors {
-}
-
-object DigitalSensors {
-    const val INTAKE_STOP_SENSOR_0 = 9
-    const val INTAKE_STOP_SENSOR_1 = 1
-}
-
-object Sparks { // SPARK REV motors
-}
-
 object Bus {
     val canSpeedStatus = CANBus.setSystemcoreCANSpeed(CANPort.CAN_S2, CANBus.CANSpeed.CANFD_CTRE) // Tell S2 on Systemcore to run CTRE FD. MUST be called BEFORE the S2 CANBus is created.
     // CAN ports on Systemcore
@@ -28,6 +17,9 @@ object Bus {
 
     val TURRET_CAN = CANBus("Ken A Vore")
     val INTAKE_CAN = CANBus("Intake A Vore")
+}
+
+object Sparks { // SPARK REV motors
 }
 
 object Talons { // TalonFX CTRE motors
@@ -77,15 +69,14 @@ object CANCoders {
     val HOOD = 37 bus Bus.CAN_1
 }
 
-object PWMPort {
-}
-
-object ServoPort {
-}
-
 object CANSensors {
     val PIGEON = 34
     val TURRET_PIGEON = 37 bus Bus.CAN_1
+}
+
+object SmartIO {
+    const val INTAKE_STOP_SENSOR_0 = 9
+    const val INTAKE_STOP_SENSOR_1 = 1
 }
 
 object I2CPort {

@@ -16,6 +16,7 @@ import org.team2471.frc.lib.commands.parallel
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
+import org.team2471.frc.lib.commands.unaryPlus
 import org.team2471.frc.lib.control.CurrentLimits
 import org.team2471.frc.lib.coroutines.periodicSuspend
 import org.team2471.frc.lib.logging.LoopLogger
@@ -261,10 +262,11 @@ object Intake: PeriodicMechanism {
 
     fun home(): Command = command("Home", this) {
         finishedHoming = false
-        parallel(
-            homeMotorOut(deployMotor0, { deployVelocity0.absoluteValue < HOME_VELOCITY_THRESHOLD && deployVelocity1.absoluteValue < HOME_VELOCITY_THRESHOLD }),
-            homeMotorOut(deployMotor1, { deployVelocity1.absoluteValue < HOME_VELOCITY_THRESHOLD && deployVelocity0.absoluteValue < HOME_VELOCITY_THRESHOLD })
-        )
+        parallel({
+            +homeMotorOut(deployMotor0, { deployVelocity0.absoluteValue < HOME_VELOCITY_THRESHOLD && deployVelocity1.absoluteValue < HOME_VELOCITY_THRESHOLD })
+        }, {
+            +homeMotorOut(deployMotor1, { deployVelocity1.absoluteValue < HOME_VELOCITY_THRESHOLD && deployVelocity0.absoluteValue < HOME_VELOCITY_THRESHOLD })
+        })
         finishedHoming = true
         deploySetpoint = DEPLOY_POSE
     }
