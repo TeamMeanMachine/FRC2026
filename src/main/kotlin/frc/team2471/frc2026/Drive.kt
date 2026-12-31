@@ -112,7 +112,7 @@ object Drive: SwerveDriveSubsystem(DriveConstants.drivetrainConstants, *DriveCon
 
     private var resetPoseTime = 0.0
 
-    val localizer = PoseLocalizer(FieldManager.allAprilTags.toTypedArray(), cameras)
+    val localizer = PoseLocalizer(FieldManager.aprilTagFieldLayout, cameras)
 
     // Drive Feedback controllers
     override val autoPilot = createAPObject(Double.POSITIVE_INFINITY.inchesPerSecond, 100.0.metersPerSecondSquared, 2.0.metersPerSecondSquared.perSecond, 0.5.inches, 1.0.degrees)

@@ -1,13 +1,10 @@
 package frc.team2471.frc2026
 
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 import org.littletonrobotics.junction.AutoLogOutput
 import org.littletonrobotics.junction.Logger
 import org.team2471.frc.lib.commands.periodic
 import org.team2471.frc.lib.commands.command
 import org.team2471.frc.lib.commands.onExit
-import org.team2471.frc.lib.coroutines.periodicSuspend
 import org.team2471.frc.lib.environment.demoMode
 import org.team2471.frc.lib.environment.isBlueAlliance
 import org.team2471.frc.lib.environment.isRedAlliance
@@ -33,7 +30,7 @@ import kotlin.math.sign
 object FieldManager {
     private val table = Telemetry.getTable("FieldManager")
 
-    val aprilTagFieldLayout: Field = Field.loadField(Fields.DEFAULT_FIELD) // TODO: Publish this to the ParticleFilter. Use FieldImage pixels, image, img width/height (get path/file from python?), length, width, tags. (don't bother with FTC or orgin). + WPILIB version check
+    val aprilTagFieldLayout: Field = Field.loadField(Fields.DEFAULT_FIELD)
     val allAprilTags: List<FieldTag> = aprilTagFieldLayout.tags
 
     // x

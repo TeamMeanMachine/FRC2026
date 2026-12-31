@@ -16,6 +16,8 @@ import org.team2471.frc.lib.localization.PoseEstimate
 import org.team2471.frc.lib.vision.PipelineConfig
 import org.team2471.frc.lib.vision.PipelineVisionPacket
 import org.team2471.frc.lib.vision.QuixVisionCamera
+import org.wpilib.fields.Field
+import org.wpilib.fields.FieldImage
 import org.wpilib.fields.FieldTag
 import org.wpilib.math.geometry.Pose2d
 import org.wpilib.math.geometry.Pose3d
@@ -42,7 +44,7 @@ import kotlin.math.abs
  * and ParticleFilter's Python NTManager + ParticleFilter implementation.
  *
  * Tests:
- * 1. targets (FieldTag[]) serialized by meanlib are decoded accurately in Python.
+ * 1. field (Field protobuf: name, season, game, program, dimensions, FieldImage, and FieldTag[]) serialized by meanlib is decoded accurately in Python.
  * 2. cameras (CameraInfo[]) serialized by meanlib are decoded accurately in Python.
  * 3. measurements (odometry + AprilTag corners) are decoded accurately in Python.
  * 4. ParticleFilter produces vision-corrected PoseEstimates closer to ground truth than drifted odometry.
@@ -87,10 +89,21 @@ class ParticleFilterNTIntegrationTest {
         // Known AprilTag on the field facing back toward the robot (-X).
         val tagSize = 0.1651 // 6.5 inches in meters
         val tagPose = Pose3d(
-            Translation3d(4.0, 4.0, 1.0),
+            Translation3d(4.0, 0.0, 1.0),
             Rotation3d(0.0, 0.0, PI)
         )
-        val targets = arrayOf(FieldTag(1, tagPose))
+        val targets = listOf(FieldTag(1, tagPose))
+        val fieldImage = FieldImage("frc/2026-rebuilt.png", 121, 254, 1917, 3951)
+        val field = Field(
+            "Test 2026 Rebuilt Field",
+            "2026",
+            "Rebuilt",
+            fieldImage,
+            16.541,
+            8.069,
+            "frc",
+            targets
+        )
 
         // Camera mounted 0.3m forward, 0.5m up, facing straight ahead (+X).
         val camTransform = Transform3d(
@@ -138,15 +151,16 @@ class ParticleFilterNTIntegrationTest {
             proc.inputStream.bufferedReader().readText()
         }
 
-        // Publish targets and cameras (SEND_ALL + flush so Python receives them reliably).
-        ntManager.publishTargets(targets)
+        // Publish field and cameras (SEND_ALL + flush so Python receives them reliably).
+        ntManager.publishField(field)
         ntManager.publishCameras(cameras)
         inst.flush()
 
-        // True robot pose starts at (2.0, 4.0, 0.0) facing the tag at (4.0, 4.0, 1.0).
-        // Each step the true robot stays stationary at (2.0, 4.0, 0.0) while odometry drifts in +Y.
+        // True robot pose starts at (2.0, 0.0, 0.0) facing the tag at (4.0, 0.0, 1.0)
+        // in the center-origin field (x in [-8.27, 8.27], y in [-4.03, 4.03]).
+        // Each step the true robot stays stationary at (2.0, 0.0, 0.0) while odometry drifts in +Y.
         val trueX = 2.0
-        val trueY = 4.0
+        val trueY = 0.0
         val trueTheta = 0.0
         val driftPerStepY = 0.025 // 15 steps -> +0.375m drift in Y
         val pixelSigma = 15.0
@@ -192,7 +206,25 @@ class ParticleFilterNTIntegrationTest {
         val mapper = ObjectMapper()
         val report: JsonNode = mapper.readTree(reportFile)
 
-        // 1. Targets round-trip
+        // 1. Field & targets round-trip
+        val pyField = report.path("field")
+        assertFalse(pyField.isMissingNode, "Python did not receive field")
+        assertEquals(field.name, pyField.path("name").asText())
+        assertEquals(field.season, pyField.path("season").asText())
+        assertEquals(field.game, pyField.path("game").asText())
+        assertEquals(field.program, pyField.path("program").asText())
+        assertEquals(field.fieldLength, pyField.path("length").asDouble(), 1e-6)
+        assertEquals(field.fieldWidth, pyField.path("width").asDouble(), 1e-6)
+        val pyImage = pyField.path("image")
+        assertFalse(pyImage.isMissingNode || pyImage.isNull, "Python did not receive field image metadata")
+        assertEquals(fieldImage.path, pyImage.path("path").asText())
+        assertEquals(fieldImage.top, pyImage.path("top").asInt())
+        assertEquals(fieldImage.left, pyImage.path("left").asInt())
+        assertEquals(fieldImage.bottom, pyImage.path("bottom").asInt())
+        assertEquals(fieldImage.right, pyImage.path("right").asInt())
+        assertFalse(pyField.path("resolvedImagePath").isNull, "Python failed to resolve field image file")
+        assertFalse(pyField.path("loadedImageShape").isNull, "Python failed to load field image")
+
         val pyTag = report.path("targets").path("1")
         assertFalse(pyTag.isMissingNode, "Python did not receive target ID 1")
         assertEquals(1, pyTag.path("id").asInt())
